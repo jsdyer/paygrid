@@ -3,7 +3,7 @@
  "agreement": "Information Technology (IT)",
  "group_code": "303",
  "expiry": "2025-12-21",
- "checked_at": "2026-12-02T07:48:34+00:00",
+ "checked_at": "2026-12-02T08:08:09+00:00",
  "currency": "CAD",
  "unit": "annual salary",
  "default": {
@@ -15,11 +15,11 @@
  "sources": {
   "en": {
    "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/it.html#rates-it",
-   "sha256": "3c256d1a236b7b4759d4e256d008ab5033379a1b833660616137538934a067ea"
+   "sha256": "c7bdea12f908a6e9235f009691293e567e07ddb25314e97849ca3caa4f0d7a48"
   },
   "fr": {
    "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/it.html#rates-it",
-   "sha256": "e61a739b27928c1cf6ff228b4a00f82750b7fc9bead518cdd334bcec55dabae2"
+   "sha256": "8fbe98d31b4552e9102128cf13a7e4585782ae0381d53f216a6813caba69cdba"
   }
  },
  "levels": {
