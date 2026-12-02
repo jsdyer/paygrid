@@ -1,74 +1,65 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise published user paths under a GitHub Pages-style project prefix."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
+import os
 import shutil
 import tempfile
-import sys
 import threading
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
+ROOT=Path(__file__).resolve().parents[1]
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
 
-
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-
-def main():
-    screenshots = ROOT / "browser-checks"
-    screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+def smoke():
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copytree(ROOT/'dist',Path(tmp)/'paygrid')
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=tmp))
+        threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                assert not errors, errors
+                browser=p.chromium.launch(executable_path=os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE'))
+                page=browser.new_page(viewport={'width':1280,'height':980})
+                errors=[]
+                page.on('pageerror',lambda err:errors.append(str(err)))
+                root=f'http://127.0.0.1:{server.server_port}/paygrid/'
+                page.goto(root)
+                assert page.locator('#from-amount').inner_text()=='$83,961'
+                assert page.locator('#to-amount').inner_text()=='$85,854'
+                assert page.locator('#rows tr').count()==4
+                page.locator('#level').select_option('IT-05')
+                page.locator('#step').select_option('9')
+                page.locator('#from').fill('2021-12-22')
+                page.locator('#to').fill('2021-12-22')
+                page.get_by_role('button',name='Compare annual rates').click()
+                assert page.locator('#to-amount').inner_text()=='$156,933'
+                assert 'W2' in page.locator('#rows').inner_text()
+                page.locator('#copy').click()
+                page.locator('#action-status').filter(has_text='link').wait_for()
+                with page.expect_download() as download: page.locator('#download').click()
+                export=json.loads(download.value.path().read_text())
+                assert export['comparison']['difference']==0 and export['sources']['fr']['url'].endswith('#rates-it')
+                page.reload()
+                assert page.locator('#step').input_value()=='9'
+                page.locator('#to').fill('2026-01-01')
+                page.get_by_role('button',name='Compare annual rates').click()
+                assert page.locator('#error').is_visible() and page.locator('#comparison').is_hidden()
+                page.get_by_role('link',name='IT-05',exact=True).click()
+                assert page.locator('th',has_text='Step 9').count()==1
+                assert '174,076' in page.locator('tbody tr').last.inner_text()
+                page.get_by_role('link',name='Compare two dates for IT-05').click()
+                assert page.locator('#level').input_value()=='IT-05'
+                out=ROOT/'browser-checks';out.mkdir(exist_ok=True)
+                page.screenshot(path=str(out/'desktop.png'),full_page=True)
+                page.set_viewport_size({'width':390,'height':844})
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.screenshot(path=str(out/'mobile.png'),full_page=True)
+                page.get_by_role('link',name='IT-05',exact=True).click()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                assert not errors,errors
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
-        finally:
-            server.shutdown()
-
-
-if __name__ == "__main__":
-    main()
+        finally:server.shutdown()
+    print('Verified source-backed comparisons, exact shares, exports, bounds, guides and mobile.')
+if __name__=='__main__':smoke()

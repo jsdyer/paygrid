@@ -1,0 +1,766 @@
+{
+ "schema": 1,
+ "agreement": "Information Technology (IT)",
+ "group_code": "303",
+ "expiry": "2025-12-21",
+ "checked_at": "2026-12-02T07:40:34+00:00",
+ "currency": "CAD",
+ "unit": "annual salary",
+ "default": {
+  "level": "IT-02",
+  "step": 1,
+  "from": "2023-12-22",
+  "to": "2024-12-22"
+ },
+ "sources": {
+  "en": {
+   "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/it.html#rates-it",
+   "sha256": "64d10961b10f44c4298bb5cb2e189a0e4d64cde9c1ea4107f355bdd38b224414"
+  },
+  "fr": {
+   "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/it.html#rates-it",
+   "sha256": "0149db3b802b9c31a7f9147d3dcf71381d303a307fc75424630e474ef8e38ece"
+  }
+ },
+ "levels": {
+  "IT-01": [
+   {
+    "date": "2020-12-22",
+    "code": "$",
+    "label": "Published rate",
+    "amounts": [
+     60696,
+     62940,
+     65180,
+     67408,
+     69634,
+     71861,
+     74086,
+     78216
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2021-12-22",
+    "code": "A",
+    "label": "Published rate",
+    "amounts": [
+     61606,
+     63884,
+     66158,
+     68419,
+     70679,
+     72939,
+     75197,
+     79389
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2021-12-22",
+    "code": "W1",
+    "label": "Pay Line Adjustment",
+    "amounts": [
+     62530,
+     64842,
+     67150,
+     69445,
+     71739,
+     74033,
+     76325,
+     80580
+    ],
+    "label_fr": "Rajustement aux lignes salariales"
+   },
+   {
+    "date": "2022-12-22",
+    "code": "B",
+    "label": "Published rate",
+    "amounts": [
+     64719,
+     67111,
+     69500,
+     71876,
+     74250,
+     76624,
+     78996,
+     83400
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2022-12-22",
+    "code": "X",
+    "label": "Wage Adjustment",
+    "amounts": [
+     65528,
+     67950,
+     70369,
+     72774,
+     75178,
+     77582,
+     79983,
+     84443
+    ],
+    "label_fr": "rajustement salarial"
+   },
+   {
+    "date": "2023-12-22",
+    "code": "C",
+    "label": "Published rate",
+    "amounts": [
+     67494,
+     69989,
+     72480,
+     74957,
+     77433,
+     79909,
+     82382,
+     86976
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2023-12-22",
+    "code": "Y",
+    "label": "Pay Line Adjustment",
+    "amounts": [
+     67831,
+     70339,
+     72842,
+     75332,
+     77820,
+     80309,
+     82794,
+     87411
+    ],
+    "label_fr": "Rajustement aux lignes salariales"
+   },
+   {
+    "date": "2024-12-22",
+    "code": "D",
+    "label": "Published rate",
+    "amounts": [
+     69188,
+     71746,
+     74299,
+     76839,
+     79376,
+     81915,
+     84450,
+     89159
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2024-12-22",
+    "code": "Z",
+    "label": "Wage Adjustment",
+    "amounts": [
+     69361,
+     71925,
+     74485,
+     77031,
+     79574,
+     82120,
+     84661,
+     89382
+    ],
+    "label_fr": "Rajustement salarial"
+   }
+  ],
+  "IT-02": [
+   {
+    "date": "2020-12-22",
+    "code": "$",
+    "label": "Published rate",
+    "amounts": [
+     75129,
+     77535,
+     79937,
+     82340,
+     84745,
+     87147,
+     89551,
+     91953
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2021-12-22",
+    "code": "A",
+    "label": "Published rate",
+    "amounts": [
+     76256,
+     78698,
+     81136,
+     83575,
+     86016,
+     88454,
+     90894,
+     93332
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2021-12-22",
+    "code": "W1",
+    "label": "Pay Line Adjustment",
+    "amounts": [
+     77400,
+     79878,
+     82353,
+     84829,
+     87306,
+     89781,
+     92257,
+     94732
+    ],
+    "label_fr": "Rajustement aux lignes salariales"
+   },
+   {
+    "date": "2022-12-22",
+    "code": "B",
+    "label": "Published rate",
+    "amounts": [
+     80109,
+     82674,
+     85235,
+     87798,
+     90362,
+     92923,
+     95486,
+     98048
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2022-12-22",
+    "code": "X",
+    "label": "Wage Adjustment",
+    "amounts": [
+     81110,
+     83707,
+     86300,
+     88895,
+     91492,
+     94085,
+     96680,
+     99274
+    ],
+    "label_fr": "rajustement salarial"
+   },
+   {
+    "date": "2023-12-22",
+    "code": "C",
+    "label": "Published rate",
+    "amounts": [
+     83543,
+     86218,
+     88889,
+     91562,
+     94237,
+     96908,
+     99580,
+     102252
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2023-12-22",
+    "code": "Y",
+    "label": "Pay Line Adjustment",
+    "amounts": [
+     83961,
+     86649,
+     89333,
+     92020,
+     94708,
+     97393,
+     100078,
+     102763
+    ],
+    "label_fr": "Rajustement aux lignes salariales"
+   },
+   {
+    "date": "2024-12-22",
+    "code": "D",
+    "label": "Published rate",
+    "amounts": [
+     85640,
+     88382,
+     91120,
+     93860,
+     96602,
+     99341,
+     102080,
+     104818
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2024-12-22",
+    "code": "Z",
+    "label": "Wage Adjustment",
+    "amounts": [
+     85854,
+     88603,
+     91348,
+     94095,
+     96844,
+     99589,
+     102335,
+     105080
+    ],
+    "label_fr": "Rajustement salarial"
+   }
+  ],
+  "IT-03": [
+   {
+    "date": "2020-12-22",
+    "code": "$",
+    "label": "Published rate",
+    "amounts": [
+     88683,
+     91737,
+     94792,
+     97848,
+     100901,
+     103951,
+     107005,
+     110182
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2021-12-22",
+    "code": "A",
+    "label": "Published rate",
+    "amounts": [
+     90013,
+     93113,
+     96214,
+     99316,
+     102415,
+     105510,
+     108610,
+     111835
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2021-12-22",
+    "code": "W1",
+    "label": "Pay Line Adjustment",
+    "amounts": [
+     91363,
+     94510,
+     97657,
+     100806,
+     103951,
+     107093,
+     110239,
+     113513
+    ],
+    "label_fr": "Rajustement aux lignes salariales"
+   },
+   {
+    "date": "2022-12-22",
+    "code": "B",
+    "label": "Published rate",
+    "amounts": [
+     94561,
+     97818,
+     101075,
+     104334,
+     107589,
+     110841,
+     114097,
+     117486
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2022-12-22",
+    "code": "X",
+    "label": "Wage Adjustment",
+    "amounts": [
+     95743,
+     99041,
+     102338,
+     105638,
+     108934,
+     112227,
+     115523,
+     118955
+    ],
+    "label_fr": "rajustement salarial"
+   },
+   {
+    "date": "2023-12-22",
+    "code": "C",
+    "label": "Published rate",
+    "amounts": [
+     98615,
+     102012,
+     105408,
+     108807,
+     112202,
+     115594,
+     118989,
+     122524
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2023-12-22",
+    "code": "Y",
+    "label": "Pay Line Adjustment",
+    "amounts": [
+     99108,
+     102522,
+     105935,
+     109351,
+     112763,
+     116172,
+     119584,
+     123137
+    ],
+    "label_fr": "Rajustement aux lignes salariales"
+   },
+   {
+    "date": "2024-12-22",
+    "code": "D",
+    "label": "Published rate",
+    "amounts": [
+     101090,
+     104572,
+     108054,
+     111538,
+     115018,
+     118495,
+     121976,
+     125600
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2024-12-22",
+    "code": "Z",
+    "label": "Wage Adjustment",
+    "amounts": [
+     101343,
+     104833,
+     108324,
+     111817,
+     115306,
+     118791,
+     122281,
+     125914
+    ],
+    "label_fr": "Rajustement salarial"
+   }
+  ],
+  "IT-04": [
+   {
+    "date": "2020-12-22",
+    "code": "$",
+    "label": "Published rate",
+    "amounts": [
+     101541,
+     105042,
+     108542,
+     112044,
+     115545,
+     119045,
+     122545,
+     126390
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2021-12-22",
+    "code": "A",
+    "label": "Published rate",
+    "amounts": [
+     103064,
+     106618,
+     110170,
+     113725,
+     117278,
+     120831,
+     124383,
+     128286
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2021-12-22",
+    "code": "W1",
+    "label": "Pay Line Adjustment",
+    "amounts": [
+     104610,
+     108217,
+     111823,
+     115431,
+     119037,
+     122643,
+     126249,
+     130210
+    ],
+    "label_fr": "Rajustement aux lignes salariales"
+   },
+   {
+    "date": "2022-12-22",
+    "code": "B",
+    "label": "Published rate",
+    "amounts": [
+     108271,
+     112005,
+     115737,
+     119471,
+     123203,
+     126936,
+     130668,
+     134767
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2022-12-22",
+    "code": "X",
+    "label": "Wage Adjustment",
+    "amounts": [
+     109624,
+     113405,
+     117184,
+     120964,
+     124743,
+     128523,
+     132301,
+     136452
+    ],
+    "label_fr": "rajustement salarial"
+   },
+   {
+    "date": "2023-12-22",
+    "code": "C",
+    "label": "Published rate",
+    "amounts": [
+     112913,
+     116807,
+     120700,
+     124593,
+     128485,
+     132379,
+     136270,
+     140546
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2023-12-22",
+    "code": "Y",
+    "label": "Pay Line Adjustment",
+    "amounts": [
+     113478,
+     117391,
+     121304,
+     125216,
+     129127,
+     133041,
+     136951,
+     141249
+    ],
+    "label_fr": "Rajustement aux lignes salariales"
+   },
+   {
+    "date": "2024-12-22",
+    "code": "D",
+    "label": "Published rate",
+    "amounts": [
+     115748,
+     119739,
+     123730,
+     127720,
+     131710,
+     135702,
+     139690,
+     144074
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2024-12-22",
+    "code": "Z",
+    "label": "Wage Adjustment",
+    "amounts": [
+     116037,
+     120038,
+     124039,
+     128039,
+     132039,
+     136041,
+     140039,
+     144434
+    ],
+    "label_fr": "Rajustement salarial"
+   }
+  ],
+  "IT-05": [
+   {
+    "date": "2020-12-22",
+    "code": "$",
+    "label": "Published rate",
+    "amounts": [
+     115754,
+     120070,
+     124383,
+     128699,
+     133016,
+     137333,
+     141648,
+     145964,
+     150842
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2021-12-22",
+    "code": "A",
+    "label": "Published rate",
+    "amounts": [
+     117490,
+     121871,
+     126249,
+     130629,
+     135011,
+     139393,
+     143773,
+     148153,
+     153105
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2021-12-22",
+    "code": "W2",
+    "label": "Pay Line Adjustment",
+    "amounts": [
+     120427,
+     124918,
+     129405,
+     133895,
+     138386,
+     142878,
+     147367,
+     151857,
+     156933
+    ],
+    "label_fr": "Rajustement aux lignes salariales"
+   },
+   {
+    "date": "2022-12-22",
+    "code": "B",
+    "label": "Published rate",
+    "amounts": [
+     124642,
+     129290,
+     133934,
+     138581,
+     143230,
+     147879,
+     152525,
+     157172,
+     162426
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2022-12-22",
+    "code": "X",
+    "label": "Wage Adjustment",
+    "amounts": [
+     126200,
+     130906,
+     135608,
+     140313,
+     145020,
+     149727,
+     154432,
+     159137,
+     164456
+    ],
+    "label_fr": "rajustement salarial"
+   },
+   {
+    "date": "2023-12-22",
+    "code": "C",
+    "label": "Published rate",
+    "amounts": [
+     129986,
+     134833,
+     139676,
+     144522,
+     149371,
+     154219,
+     159065,
+     163911,
+     169390
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2023-12-22",
+    "code": "Y",
+    "label": "Pay Line Adjustment",
+    "amounts": [
+     130636,
+     135507,
+     140374,
+     145245,
+     150118,
+     154990,
+     159860,
+     164731,
+     170237
+    ],
+    "label_fr": "Rajustement aux lignes salariales"
+   },
+   {
+    "date": "2024-12-22",
+    "code": "D",
+    "label": "Published rate",
+    "amounts": [
+     133249,
+     138217,
+     143181,
+     148150,
+     153120,
+     158090,
+     163057,
+     168026,
+     173642
+    ],
+    "label_fr": "Taux publié"
+   },
+   {
+    "date": "2024-12-22",
+    "code": "Z",
+    "label": "Wage Adjustment",
+    "amounts": [
+     133582,
+     138563,
+     143539,
+     148520,
+     153503,
+     158485,
+     163465,
+     168446,
+     174076
+    ],
+    "label_fr": "Rajustement salarial"
+   }
+  ]
+ }
+}

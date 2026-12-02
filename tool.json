@@ -1,16 +1,23 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "paygrid",
+  "title": "Pay Grid",
+  "description": "Look up Treasury Board IT annual pay rates by level and step, compare two dates and see the published adjustments in order.",
+  "category": "money",
+  "tags": [
+    "Canada",
+    "salary",
+    "Treasury Board",
+    "IT",
+    "public service"
+  ],
+  "icon": "calculator",
+  "url": "/paygrid/",
+  "source": "https://github.com/jsdyer/paygrid",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "cadence": "Monthly source check",
+    "detail": "Treasury Board’s English and French IT agreement tables provide annual salary rates by classification, step, effective date and adjustment order."
   }
 }

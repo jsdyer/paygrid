@@ -1,40 +1,76 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
+import {compareRates} from './model.mjs';
+
+const data = JSON.parse(document.querySelector('#rate-data').textContent);
+const $ = id => document.getElementById(id);
+const money = value => '$'+value.toLocaleString('en-CA');
+const params = new URL(location.href).searchParams;
+let current;
+
+function populateSteps(value) {
+  const last = data.levels[$('level').value]?.[0].amounts.length ?? 0;
+  $('step').replaceChildren(...Array.from({length:last},(_,i)=>new Option(String(i+1),String(i+1))));
+  $('step').value = String(value);
 }
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
+function selectionUrl() {
+  const url = new URL(location.href);
+  for (const key of ['level','step','from','to']) url.searchParams.set(key,$(key).value);
+  return url;
+}
+function render(updateUrl) {
+  try {
+    const pick = Object.fromEntries(['level','step','from','to'].map(k=>[k,$(k).value]));
+    current = compareRates(data,pick);
+    $('comparison').hidden = false;
+    $('error').hidden = true;
+    $('result-title').textContent = current.level+' · Step '+current.step;
+    for (const [key,amount,effective] of [['from',current.first,current.firstEffective],['to',current.second,current.secondEffective]]) {
+      $(key+'-label').textContent = current[key]; $(key+'-amount').textContent = money(amount);
+      $(key+'-effective').textContent = 'Effective '+effective;
     }
-  });
+    const sign = current.difference > 0 ? '+' : current.difference < 0 ? '−' : '';
+    $('change').textContent = 'Change in annual rate: '+sign+money(Math.abs(current.difference))+' ('+sign+Math.abs(current.percent).toFixed(2)+'%)';
+    const rows = current.rows.map(row => {
+      const tr = document.createElement('tr');
+      for (const [i,val] of [row.date,row.code,row.label,money(row.annual)].entries()) {
+        const td = tr.insertCell(); td.textContent = val;
+        if (i===1) td.className='source-code';
+        if (i===3) td.className='money';
+      }
+      return tr;
+    });
+    $('rows').replaceChildren(...rows);
+    $('action-status').textContent = '';
+    $('copy').disabled = $('download').disabled = false;
+    if (updateUrl) history.replaceState(null,'',selectionUrl());
+  } catch (error) {
+    current = null;
+    $('error').textContent = error.message; $('error').hidden = false;
+    $('comparison').hidden = true;
+    $('copy').disabled = $('download').disabled = true;
+  }
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+$('level').value = params.get('level') ?? data.default.level;
+populateSteps(params.get('step') ?? data.default.step);
+for (const key of ['from','to']) $(key).value = params.get(key) ?? data.default[key];
+$('level').onchange = () => {
+  const last = data.levels[$('level').value][0].amounts.length;
+  populateSteps(Math.min(last,Math.max(1,Number($('step').value))));
+  render(true);
+};
+for (const key of ['step','from','to']) $(key).onchange = () => render(true);
+$('pay-form').onsubmit = event => { event.preventDefault(); render(true); };
+$('copy').onclick = async () => {
+  if (!current) return;
+  const url=selectionUrl();
+  try { await navigator.clipboard.writeText(url.href); $('action-status').textContent='Comparison link copied.'; }
+  catch { history.replaceState(null,'',url); $('action-status').textContent='Copy the link from your address bar.'; }
+};
+$('download').onclick = () => {
+  if (!current) return;
+  const link = document.createElement('a');
+  const content = {agreement:data.agreement,expiry:data.expiry,checked_at:data.checked_at,currency:data.currency,unit:data.unit,sources:data.sources,comparison:current};
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));
+  link.download=current.level+'-step-'+current.step+'-'+current.from+'-'+current.to+'.json';
+  link.click(); setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+render(false);

@@ -1,0 +1,48 @@
+name: Check Treasury Board pay tables
+on:
+  push:
+    branches: [main]
+    paths: ['config/it.json', 'scripts/collect.py', '.github/workflows/refresh.yml']
+  schedule:
+    - cron: '41 9 4 * *'
+  workflow_dispatch:
+concurrency:
+  group: pay-table-refresh
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check English and French IT annual pay tables
+        run: python3 scripts/collect.py
+      - name: Verify the new capture
+        run: |
+          python3 -m unittest discover -s tests -v
+          node --test tests/*.test.mjs
+          python3 scripts/build.py
+      - name: Save checked pay rates and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add web/data/rates.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Check published Treasury Board annual pay rates'
+            git push origin HEAD:main
+          fi
+          gh workflow run pages.yml --ref main

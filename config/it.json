@@ -1,0 +1,10 @@
+{
+  "agreement": "Information Technology (IT)",
+  "code": "303",
+  "expiry": "2025-12-21",
+  "levels": ["IT-01", "IT-02", "IT-03", "IT-04", "IT-05"],
+  "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/it.html",
+  "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/it.html",
+  "anchor": "rates-it",
+  "default": {"level":"IT-02","step":1,"from":"2023-12-22","to":"2024-12-22"}
+}

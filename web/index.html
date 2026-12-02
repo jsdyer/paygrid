@@ -1,40 +1,21 @@
 <!doctype html>
-<html lang="en-CA">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><title>Compare federal IT pay rates by level, step and date · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to comparison</a>
+<header><div><a class="wordmark" href="https://coolcode.ca/">CoolCode</a><span class="divider">/</span><span>{{TITLE}}</span></div><a href="#sources">Official sources</a></header>
+<main id="main"><section class="hero"><p class="eyebrow">Treasury Board collective agreement · Canada</p><h1>Federal IT pay grid</h1>
+<p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}</section>
+<section class="workbench" aria-label="Compare two pay rates"><form id="pay-form" novalidate><h2>Your comparison</h2>
+<label for="group">Agreement</label><select id="group"><option>Information Technology (IT)</option></select>
+<div class="twocol"><div><label for="level">Level</label><select id="level"><!-- level-options --></select></div><div><label for="step">Pay step</label><select id="step"><!-- step-options --></select></div></div>
+<label for="from">First date</label><input id="from" type="date" required value="2023-12-22" min="2020-12-22" max="2025-12-21">
+<label for="to">Second date</label><input id="to" type="date" required value="2024-12-22" min="2020-12-22" max="2025-12-21">
+<p class="small">Agreement dates <span id="bounds"><!-- bounds --></span>. The selected step stays fixed for both dates.</p>
+<button type="submit">Compare annual rates</button><p id="error" role="alert" hidden></p></form>
+<div id="comparison" aria-live="polite"><!-- result --></div></section>
+<section class="reference"><h2>Annual rate tables</h2><p>Read all adjustment rows and steps for one classification.</p><nav aria-label="IT levels"><!-- guides --></nav></section>
+<section id="sources"><h2>Sources and coverage</h2><p>Core public administration, Information Technology group (code 303), Appendix A. The agreement lists an expiry of December 21, 2025. Values are gross annual salary rates in Canadian dollars. Overtime, allowances, deductions and individual step progression are outside this comparison.</p>
+<p>When an effective date has multiple rows, the comparison uses the last applicable row in the publisher’s table. The detail keeps the rows in their original order. The English and French tables were checked <strong><!-- checked --></strong>.</p>
+<p><a href="https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/it.html#rates-it">Treasury Board Appendix A (English)</a> · <a lang="fr" href="https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/it.html#rates-it">Annexe A (français)</a></p><p class="small">Calculations stay in this browser. A shared link includes your chosen level, step and dates.</p></section>
+<!-- common-use-links --></main><footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer><!-- rate-data --></body></html>
