@@ -4,7 +4,7 @@
  "agreement": "Information Technology (IT)",
  "group_code": "303",
  "expiry": "2025-12-21",
- "checked_at": "2026-12-06T20:17:46+00:00",
+ "checked_at": "2026-12-06T20:21:03+00:00",
  "currency": "CAD",
  "unit": "annual salary",
  "default": {
@@ -16,11 +16,11 @@
  "sources": {
   "en": {
    "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/it.html#rates-it",
-   "sha256": "b33844cb697bd726a1aa043b2166e474899497ebdd9018495791dab387dc99e2"
+   "sha256": "7d6d69f4e90cf36fcf8e29ae5b075928777b00204e39913e6cb6bd50e09fa641"
   },
   "fr": {
    "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/it.html#rates-it",
-   "sha256": "ead8a5d84ab0764be55a0f700848fc33b1098be40580b643a30e19f3a177c6d5"
+   "sha256": "336baa0bce9c8bca9cd295ad6610b81460eeb934ee96fa9b4fe019eb7b12436b"
   }
  },
  "levels": {
@@ -771,7 +771,7 @@
    "agreement": "Economics and Social Science Services",
    "group_code": "231",
    "expiry": "2026-06-21",
-   "checked_at": "2026-12-06T20:17:46+00:00",
+   "checked_at": "2026-12-06T20:21:03+00:00",
    "currency": "CAD",
    "unit": "annual salary",
    "default": {
@@ -783,11 +783,11 @@
    "sources": {
     "en": {
      "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/ec.html#rates-ec",
-     "sha256": "eb14cf34c237057297f91707b2a923feb37feff3687499bf4e338a33c2132389"
+     "sha256": "e9564e03d3ff6e8fff2f72b61e53433c9cda6392d9dbacb3a41226d34d460eb0"
     },
     "fr": {
      "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/ec.html#rates-ec",
-     "sha256": "fb2af79fde2d9e8aa55e82162fbd18a5dd19782e0993e1a5305b0d42d48b836e"
+     "sha256": "5a8b2ce6409b4751501e5a53801d44571333d6f8f641b452a07acf1830293a3b"
     }
    },
    "levels": {
@@ -1647,7 +1647,7 @@
    "agreement": "Program and Administrative Services",
    "group_code": "301/305/308/310/501/502/503/504/505",
    "expiry": "2025-06-20",
-   "checked_at": "2026-12-06T20:17:46+00:00",
+   "checked_at": "2026-12-06T20:21:03+00:00",
    "currency": "CAD",
    "unit": "annual salary",
    "default": {
@@ -1659,11 +1659,11 @@
    "sources": {
     "en": {
      "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html#rates-as",
-     "sha256": "274659ef8533c9e568dd13ea927675bc4dc0ee30ca58d9aee929de03ffbd8011"
+     "sha256": "4ec182801469bfdbab337bf58c7f925a3f42d33a210f49371ad78acb39c31ea2"
     },
     "fr": {
      "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/pa.html#rates-as",
-     "sha256": "6d0b23ffb8e7deddd35f51424afa4fa7da31a1b3f6a21044adee205704e5e314"
+     "sha256": "027c42df73cb1d633e9463bbd12481e0d2dfe71bd9b1920552e52e90cabd7da8"
     }
    },
    "levels": {
@@ -2329,7 +2329,7 @@
    "agreement": "Program and Administrative Services",
    "group_code": "301/305/308/310/501/502/503/504/505",
    "expiry": "2025-06-20",
-   "checked_at": "2026-12-06T20:17:46+00:00",
+   "checked_at": "2026-12-06T20:21:03+00:00",
    "currency": "CAD",
    "unit": "annual salary",
    "default": {
@@ -2341,11 +2341,11 @@
    "sources": {
     "en": {
      "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html#rates-pm",
-     "sha256": "274659ef8533c9e568dd13ea927675bc4dc0ee30ca58d9aee929de03ffbd8011"
+     "sha256": "4ec182801469bfdbab337bf58c7f925a3f42d33a210f49371ad78acb39c31ea2"
     },
     "fr": {
      "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/pa.html#rates-pm",
-     "sha256": "6d0b23ffb8e7deddd35f51424afa4fa7da31a1b3f6a21044adee205704e5e314"
+     "sha256": "027c42df73cb1d633e9463bbd12481e0d2dfe71bd9b1920552e52e90cabd7da8"
     }
    },
    "levels": {
@@ -2921,7 +2921,7 @@
    "agreement": "Program and Administrative Services",
    "group_code": "301/305/308/310/501/502/503/504/505",
    "expiry": "2025-06-20",
-   "checked_at": "2026-12-06T20:17:46+00:00",
+   "checked_at": "2026-12-06T20:21:03+00:00",
    "currency": "CAD",
    "unit": "annual salary",
    "default": {
@@ -2933,11 +2933,11 @@
    "sources": {
     "en": {
      "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html#rates-cr",
-     "sha256": "274659ef8533c9e568dd13ea927675bc4dc0ee30ca58d9aee929de03ffbd8011"
+     "sha256": "4ec182801469bfdbab337bf58c7f925a3f42d33a210f49371ad78acb39c31ea2"
     },
     "fr": {
      "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/pa.html#rates-cr",
-     "sha256": "6d0b23ffb8e7deddd35f51424afa4fa7da31a1b3f6a21044adee205704e5e314"
+     "sha256": "027c42df73cb1d633e9463bbd12481e0d2dfe71bd9b1920552e52e90cabd7da8"
     }
    },
    "levels": {
