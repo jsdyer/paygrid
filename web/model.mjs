@@ -31,3 +31,34 @@ export function ranges(groups,date,target=null) {
       return [{level, family:group.family, effective:row.date, amounts:row.amounts, first}];
     }));
 }
+
+// Match everyday occupations as well as codes, including FB3, FB-03 and NU-CHN.
+const words = {
+  IT:'computer computers software developer programmer technology support',
+  EC:'economist economics analyst policy', AS:'admin assistant', PM:'program officer',
+  CR:'clerk clerks', FB:'CBSA customs border officer', CX:'prison corrections guard officer',
+  IS:'communications media public affairs', AG:'agronomist farming', BI:'biologist biology wildlife',
+  CH:'chemist', PC:'physicist physics', 'EN-ENG':'engineer engineering',
+  'NU-HOS':'nurse nurses hospital community health', 'MD-MOF':'doctor physician medicine',
+  'MD-MSP':'doctor physician specialist medicine', PS:'psychologist'
+};
+const normalized=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'').replace(/0+(?=\d)/g,'');
+export function matchesJob(level,family,query) {
+  const prefix=level.slice(0,-3);
+  const q=normalized(query);
+  const plainCodes=['it','ec','as','pm','cr','fb','cx','is','ag','bi','ch','pc','en','nu','md','ps'];
+  if(plainCodes.includes(q))return normalized(prefix).startsWith(q);
+  const text=[level,family,words[prefix]||'',level.replace('NU-HOS','NU-CHN')].map(normalized);
+  return query.trim().split(/\s+/).every(part=>text.some(s=>s.includes(normalized(part))));
+}
+
+// Rank the nearest actual step in each level. Preserve equally close steps.
+export function nearby(rows,target) {
+  if(!Number.isFinite(target)||target<0)return [];
+  return rows.flatMap(row=>{
+    const distances=row.amounts.map(x=>Math.abs(x-target));
+    const best=Math.min(...distances);
+    return row.amounts.flatMap((annual,i)=>distances[i]===best ?
+      [{...row,annual,step:i+1,gap:annual-target}]:[]);
+  }).sort((a,b)=>Math.abs(a.gap)-Math.abs(b.gap)||a.annual-b.annual||a.level.localeCompare(b.level));
+}

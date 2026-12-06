@@ -6,7 +6,8 @@
 <header><div><a class="wordmark" href="https://coolcode.ca/">CoolCode</a><span class="divider">/</span><span>{{TITLE}}</span></div><a href="#sources">Official sources</a></header>
 <main id="main"><section class="hero"><p class="eyebrow">Treasury Board collective agreements · Canada</p><h1>Federal pay grid</h1>
 <p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
-<div class="launch"><a class="primary" href="./ranges/">Compare salary ranges →</a><a href="./ranges/?target=100000">Which steps reach $100,000?</a></div>
+<div class="launch"><a class="primary" href="./ranges/">Compare salary ranges →</a><a href="./ranges/?target=100000">Which steps come closest to $100,000?</a><a href="#browse">Find a job by name or code ↓</a></div>
+<p class="examples">Explore <a href="./fb-03/">border services</a> · <a href="./nu-hos-04/">nursing</a> · <a href="./bi-02/">biology</a> · <a href="./en-eng-02/">engineering</a> · <a href="./ranges/?a=FB-03&amp;b=CX-01#pair">border and correctional pay side by side</a></p>
 <p class="small">These historical schedules have different expiry dates. Check the linked agreement for newer rates.</p></section>
 <section class="workbench" aria-label="Compare two pay rates"><form id="pay-form" novalidate><h2>Your comparison</h2>
 <label for="group">Job group</label><select id="group"><!-- groups --></select>
@@ -16,8 +17,8 @@
 <p class="small">Agreement dates <span id="bounds"><!-- bounds --></span>. The selected step stays fixed for both dates.</p>
 <button type="submit">Compare annual rates</button><p id="error" role="alert" hidden></p></form>
 <div id="comparison" aria-live="polite"><!-- result --></div></section>
-<section class="reference"><h2>Annual rate tables</h2><p>Read all adjustment rows and steps for one classification.</p><nav aria-label="Salary levels"><!-- guides --></nav></section>
-<section id="sources"><h2>Sources and coverage</h2><p>These core public administration agreements cover selected fixed steps. AS-08 and PM-07 have ranges without numbered steps and are excluded, as are developmental scales and separate agencies. Values are gross annual salary rates in Canadian dollars. Overtime, allowances, deductions and individual step progression are outside this comparison.</p>
+<section class="reference" id="browse"><h2>Annual rate tables</h2><!-- filter --><p>Read all adjustment rows and steps for one classification.</p><nav aria-label="Salary levels"><!-- guides --></nav></section>
+<section id="sources"><h2>Sources and coverage</h2><p>These core public administration agreements cover selected fixed steps. <!-- scope --> Values are gross annual salary rates in Canadian dollars. Overtime, allowances, deductions and individual step progression are outside this comparison.</p>
 <p>When an effective date has multiple rows, the comparison uses the last applicable row in the publisher’s table. The detail keeps the rows in their original order. The English and French tables were checked <strong><!-- checked --></strong>.</p>
-<!-- sources --><p class="small">Calculations stay in this browser. A shared link includes your chosen level, step and dates. Changing job groups loads that group’s example dates.</p></section>
+<!-- sources --><p class="small">Calculations stay in this browser. A shared link includes your chosen level, step and dates. The job filter below the calculator stays on this page. Changing job groups loads that group’s example dates.</p></section>
 <!-- common-use-links --></main><footer><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer><!-- rate-data --></body></html>

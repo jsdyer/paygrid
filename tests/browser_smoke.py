@@ -75,7 +75,19 @@ def smoke():
                 page.reload()
                 assert page.locator('#group').input_value()=='EC-05'
                 page.goto(root+'ranges/?target=100000')
-                assert '33 levels' in page.locator('#coverage').inner_text()
+                assert 'All saved groups overlap' in page.locator('#coverage').inner_text()
+                assert '$99,966' in page.locator('#nearest li').first.inner_text()
+                page.locator('#occupation').fill('customs')
+                assert 'FB-03' in page.locator('#chart').inner_text()
+                assert 'IT-02' not in page.locator('#chart').inner_text()
+                page.reload()
+                assert page.locator('#occupation').input_value()=='customs'
+                page.locator('#nearest li').first.locator('a').last.click()
+                assert page.locator('#b').input_value().startswith('FB-')
+                page.locator('#occupation').fill('no-such-family')
+                assert page.locator('#near').is_hidden()
+                assert 'Try another job' in page.locator('#matches').inner_text()
+                page.locator('#reset').click()
                 assert page.locator('.band .hit').count()>0
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 page.locator('.band').filter(has_text='IT-02').locator('a').last.click()
@@ -86,13 +98,24 @@ def smoke():
                 assert page.locator('#sb').input_value()=='7'
                 page.locator('#day').fill('2025-06-22')
                 page.locator('#day').press('Tab')
-                assert '13 levels' in page.locator('#coverage').inner_text()
+                assert 'Administrative Services' in page.locator('#coverage').inner_text()
                 page.locator('#clear').click()
-                assert page.locator('.band').count()==13
+                assert page.locator('.band').count()==page.locator('#a option').count()
                 page.screenshot(path=str(out/'ranges.png'))
                 page.goto(root+'pm-04/')
                 page.locator('.step-list a').last.click()
                 assert page.locator('#to-amount').inner_text()=='$87,108'
+                page.goto(root+'#browse')
+                page.locator('#lookup').fill('NU-CHN-04')
+                assert page.locator('#found').inner_text()=='1 matching level.'
+                page.get_by_role('link',name='NU-HOS-04',exact=True).click()
+                assert 'NU-CHN-04 shares this table' in page.locator('.guide-panel').inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.goto(root+'ranges/?target=100000&q=nurse#near')
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.locator('#nearest li').first.locator('a').last.click()
+                assert page.locator('#b').input_value()=='NU-HOS-02'
+                assert page.locator('#sb').input_value()=='4'
                 assert not errors,errors
                 browser.close()
         finally:server.shutdown()

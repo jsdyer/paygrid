@@ -1,4 +1,4 @@
-import {ranges} from './model.mjs';
+import {ranges,nearby,matchesJob} from './model.mjs';
 const $=id=>document.getElementById(id);
 const root=JSON.parse($('rate-data').textContent), groups=[root,...root.also];
 const params=new URL(location.href).searchParams;
@@ -11,6 +11,8 @@ day.min=groups.flatMap(g=>Object.values(g.levels).map(rows=>rows[0].date)).sort(
 day.max=ends.at(-1);
 day.value=params.get('date')??common;
 target.value=params.get('target')??'';
+const occupation=$('occupation');
+occupation.value=params.get('q')??'';
 const picks={a:params.get('a')??root.default.level,b:params.get('b')??root.also[0].default.level,
              sa:params.get('sa')??'1',sb:params.get('sb')??'1'};
 function select(id,options,preferred) {
@@ -28,13 +30,36 @@ function figure(id,rows) {
   $('figures').append(box);
   return amount;
 }
+function chooseSecond(row,step,label) {
+  const choose=node('a',label);choose.href='#pair';
+  choose.setAttribute('aria-label','Compare '+row.level+' step '+step+' as the second salary');
+  choose.onclick=()=>{picks.b=row.level;picks.sb=String(step);draw();$('b').focus();};
+  return choose;
+}
+function closest(rows,goal) {
+  $('near').hidden=goal===null||!rows.length;
+  $('nearest').replaceChildren();
+  if($('near').hidden)return;
+  const ranked=nearby(rows,goal);
+  const cutoff=Math.abs(ranked[Math.min(4,ranked.length-1)].gap);
+  const top=ranked.filter(r=>Math.abs(r.gap)<=cutoff);
+  $('near-note').textContent='Closest published steps to '+money(goal)+' on '+day.value+
+    '. Each level contributes its nearest step. We show the five closest and keep ties. Amounts are annual base pay before deductions.';
+  for(const row of top){
+    const li=node('li',''), title=node('div',''), value=node('div','');
+    title.append(link(row.level,row.level+' · Step '+row.step),node('small',row.family));
+    value.append(node('strong',money(row.annual)),node('small',row.gap===0?'Exact match':money(Math.abs(row.gap))+(row.gap>0?' above':' below')));
+    li.append(title,value,chooseSecond(row,row.step,'Compare ↓'));
+    $('nearest').append(li);
+  }
+}
 function chart(rows,goal) {
   const all=rows.flatMap(r=>r.amounts);
   const low=Math.floor(Math.min(...all)/10000)*10000, high=Math.ceil(Math.max(...all)/10000)*10000;
   const pos=x=>100*(x-low)/(high-low||1)+'%';
   const visible=rows.filter(r=>goal===null||r.first>=0);
   $('matches').textContent=visible.length+' of '+rows.length+' levels on '+day.value+
-    (goal===null?'.':' reach '+money(goal)+' or more. '+(visible.length?'':'Lower or clear the target.'));
+    (rows.length===0?'. Try another job, clear the search or change the date.':goal===null?'.':' reach '+money(goal)+' or more. '+(visible.length?'':'Lower or clear the target.'));
   $('jump').textContent='See salary chart · '+visible.length+' matching levels ↓';
   const out=$('chart');out.replaceChildren();
   if(!visible.length)return;
@@ -56,15 +81,12 @@ function chart(rows,goal) {
     const note=node('div','');
     note.append(node('small',goal===null?r.amounts.length+' steps · effective '+r.effective:
       'Step '+(r.first+1)+' reaches '+money(r.amounts[r.first])+' · effective '+r.effective));
-    const choose=node('a','Compare this step ↑');choose.href='#pair';
-    choose.setAttribute('aria-label','Compare '+r.level+' step '+(Math.max(0,r.first)+1)+' as the second salary');
-    choose.textContent=goal===null?'Compare step 1 ↑':'Compare this step ↑';
-    choose.onclick=()=>{picks.b=r.level;picks.sb=String(Math.max(0,r.first)+1);draw();$('b').focus();};
+    const choose=chooseSecond(r,Math.max(0,r.first)+1,goal===null?'Compare step 1 ↑':'Compare this step ↑');
     note.append(choose);item.append(note);out.append(item);
   }
 }
 function draw() {
-  $('jump').hidden=$('results').hidden=true;
+  $('to-near').hidden=$('jump').hidden=$('results').hidden=true;
   if(!day.validity.valid||!target.validity.valid){
     $('coverage').textContent='Choose a date from '+day.min+' to '+day.max+' and a non-negative target, or leave the target blank.';return;
   }
@@ -78,14 +100,19 @@ function draw() {
   const first=figure('a',rows);
   const gap=figure('b',rows)-first;
   $('gap').textContent=gap===0?'The two annual rates are equal.':'The second rate is '+money(Math.abs(gap))+(gap>0?' higher':' lower')+' per year ('+money(Math.abs(gap)/12)+' per month on average).';
-  chart(rows,goal);
+  const filtered=rows.filter(r=>matchesJob(r.level,r.family,occupation.value));
+  closest(filtered,goal);
+  $('to-near').hidden=$('near').hidden;
+  chart(filtered,goal);
   const url=new URL(location.href);
-  for(const [k,v] of Object.entries({...picks,date:day.value,target:target.value}))v?url.searchParams.set(k,v):url.searchParams.delete(k);
+  for(const [k,v] of Object.entries({...picks,date:day.value,target:target.value,q:occupation.value.trim()}))v?url.searchParams.set(k,v):url.searchParams.delete(k);
   history.replaceState(null,'',url);
 }
 for(const k of Object.keys(picks))$(k).onchange=()=>{picks[k]=$(k).value;draw();};
+occupation.oninput=draw;
+$('reset').onclick=()=>{occupation.value='';draw();};
 day.onchange=draw;target.oninput=draw;
 $('common').onclick=()=>{day.value=common;draw();};
-$('six').onclick=()=>{target.value='100000';draw();};
+$('six').onclick=()=>{target.value='100000';draw();if(!$('near').hidden)$('near').scrollIntoView();};
 $('clear').onclick=()=>{target.value='';draw();};
 $('latest').open=false;$('interactive').hidden=false;draw();

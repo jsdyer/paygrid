@@ -122,6 +122,289 @@
         "from": "2023-06-21",
         "to": "2024-06-21"
       }
+    },
+    {
+      "agreement": "Border Services",
+      "family": "Border Services",
+      "code": "610",
+      "expiry": "2026-06-20",
+      "levels": [
+        "FB-01",
+        "FB-02",
+        "FB-03",
+        "FB-04",
+        "FB-05",
+        "FB-06",
+        "FB-07",
+        "FB-08"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/fb.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/fb.html",
+      "anchor": "rates-fb",
+      "exclude": [],
+      "default": {
+        "level": "FB-03",
+        "step": 1,
+        "from": "2024-06-21",
+        "to": "2025-06-21"
+      }
+    },
+    {
+      "agreement": "Correctional Services",
+      "family": "Correctional Services",
+      "code": "601",
+      "expiry": "2026-05-31",
+      "levels": [
+        "CX-01",
+        "CX-02",
+        "CX-03"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/cx.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/cx.html",
+      "anchor": "rates-cx",
+      "exclude": [],
+      "default": {
+        "level": "CX-01",
+        "step": 1,
+        "from": "2024-06-01",
+        "to": "2025-06-01"
+      }
+    },
+    {
+      "agreement": "Program and Administrative Services",
+      "family": "Information Services",
+      "code": "301/305/308/310/501/502/503/504/505",
+      "expiry": "2025-06-20",
+      "levels": [
+        "IS-01",
+        "IS-02",
+        "IS-03",
+        "IS-04",
+        "IS-05",
+        "IS-06"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/pa.html",
+      "anchor": "rates-is",
+      "exclude": [],
+      "default": {
+        "level": "IS-03",
+        "step": 1,
+        "from": "2023-06-21",
+        "to": "2024-06-21"
+      }
+    },
+    {
+      "agreement": "Applied Science and Patent Examination",
+      "family": "Agriculture",
+      "code": "201/202/205/206/211/218/222/224/230",
+      "expiry": "2026-09-30",
+      "levels": [
+        "AG-02",
+        "AG-03",
+        "AG-04",
+        "AG-05"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/sp.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/sp.html",
+      "anchor": "rates-ag",
+      "exclude": [
+        "AG-01"
+      ],
+      "default": {
+        "level": "AG-02",
+        "step": 1,
+        "from": "2024-10-01",
+        "to": "2025-10-01"
+      }
+    },
+    {
+      "agreement": "Applied Science and Patent Examination",
+      "family": "Biological Sciences",
+      "code": "201/202/205/206/211/218/222/224/230",
+      "expiry": "2026-09-30",
+      "levels": [
+        "BI-02",
+        "BI-03",
+        "BI-04",
+        "BI-05"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/sp.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/sp.html",
+      "anchor": "rates-bi",
+      "exclude": [
+        "BI-01"
+      ],
+      "default": {
+        "level": "BI-02",
+        "step": 1,
+        "from": "2024-10-01",
+        "to": "2025-10-01"
+      }
+    },
+    {
+      "agreement": "Applied Science and Patent Examination",
+      "family": "Chemistry",
+      "code": "201/202/205/206/211/218/222/224/230",
+      "expiry": "2026-09-30",
+      "levels": [
+        "CH-02",
+        "CH-03",
+        "CH-04",
+        "CH-05"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/sp.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/sp.html",
+      "anchor": "rates-ch",
+      "exclude": [
+        "CH-01"
+      ],
+      "default": {
+        "level": "CH-02",
+        "step": 1,
+        "from": "2024-10-01",
+        "to": "2025-10-01"
+      }
+    },
+    {
+      "agreement": "Applied Science and Patent Examination",
+      "family": "Physical Sciences",
+      "code": "201/202/205/206/211/218/222/224/230",
+      "expiry": "2026-09-30",
+      "levels": [
+        "PC-02",
+        "PC-03",
+        "PC-04",
+        "PC-05"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/sp.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/sp.html",
+      "anchor": "rates-pc",
+      "exclude": [
+        "PC-01"
+      ],
+      "default": {
+        "level": "PC-02",
+        "step": 1,
+        "from": "2024-10-01",
+        "to": "2025-10-01"
+      }
+    },
+    {
+      "agreement": "Architecture, Engineering and Land Survey",
+      "family": "Engineering",
+      "code": "203/210",
+      "expiry": "2026-09-30",
+      "levels": [
+        "EN-ENG-02",
+        "EN-ENG-03",
+        "EN-ENG-04",
+        "EN-ENG-05",
+        "EN-ENG-06"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/nr.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/nr.html",
+      "anchor": "rates-en-eng",
+      "exclude": [
+        "EN-ENG-01"
+      ],
+      "default": {
+        "level": "EN-ENG-02",
+        "step": 1,
+        "from": "2024-10-01",
+        "to": "2025-10-01"
+      }
+    },
+    {
+      "agreement": "Health Services",
+      "family": "Hospital and community health nursing (NU-HOS / NU-CHN)",
+      "code": "207/213/217/219/220/221/223/226/228",
+      "expiry": "2026-09-30",
+      "levels": [
+        "NU-HOS-01",
+        "NU-HOS-02",
+        "NU-HOS-03",
+        "NU-HOS-04",
+        "NU-HOS-05",
+        "NU-HOS-06",
+        "NU-HOS-07",
+        "NU-HOS-08"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/sh.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/sh.html",
+      "anchor": "rates-nu-hos",
+      "exclude": [],
+      "default": {
+        "level": "NU-HOS-03",
+        "step": 1,
+        "from": "2024-10-01",
+        "to": "2025-10-01"
+      }
+    },
+    {
+      "agreement": "Health Services",
+      "family": "Medical officers",
+      "code": "207/213/217/219/220/221/223/226/228",
+      "expiry": "2026-09-30",
+      "levels": [
+        "MD-MOF-01",
+        "MD-MOF-02",
+        "MD-MOF-03",
+        "MD-MOF-04"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/sh.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/sh.html",
+      "anchor": "rates-md-mof",
+      "exclude": [],
+      "default": {
+        "level": "MD-MOF-01",
+        "step": 1,
+        "from": "2024-10-01",
+        "to": "2025-10-01"
+      }
+    },
+    {
+      "agreement": "Health Services",
+      "family": "Medical specialists",
+      "code": "207/213/217/219/220/221/223/226/228",
+      "expiry": "2026-09-30",
+      "levels": [
+        "MD-MSP-01",
+        "MD-MSP-02"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/sh.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/sh.html",
+      "anchor": "rates-md-msp",
+      "exclude": [],
+      "default": {
+        "level": "MD-MSP-01",
+        "step": 1,
+        "from": "2024-10-01",
+        "to": "2025-10-01"
+      }
+    },
+    {
+      "agreement": "Health Services",
+      "family": "Psychology",
+      "code": "207/213/217/219/220/221/223/226/228",
+      "expiry": "2026-09-30",
+      "levels": [
+        "PS-01",
+        "PS-02",
+        "PS-03",
+        "PS-04",
+        "PS-05"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/sh.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/sh.html",
+      "anchor": "rates-ps",
+      "exclude": [],
+      "default": {
+        "level": "PS-02",
+        "step": 1,
+        "from": "2024-10-01",
+        "to": "2025-10-01"
+      }
     }
   ]
 }

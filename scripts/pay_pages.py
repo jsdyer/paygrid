@@ -7,6 +7,20 @@ def money(amount):
     return f'${amount:,}'
 
 
+SCOPE = ('Coverage varies by agreement. We include reviewed levels with fixed steps and explicit dates. '
+         'Some entry levels use ranges, including level 01 in the selected science and engineering groups. '
+         'AS-08, PM-07, developmental scales, separate agencies and unlisted groups are outside coverage. '
+         'Nursing shows the shared NU-HOS and NU-CHN rates once under NU-HOS. '
+         'Check the agreement for transfers to the separate nurse practitioner grid and for allowances.')
+
+
+def job_filter(prefix):
+    return ('<div hidden><label for="lookup">Find a job or code</label>'
+            '<input id="lookup" type="search" placeholder="Try customs, nurse, software or FB3">'
+            '<p id="found" role="status"></p></div>'
+            f'<script type="module" src="{prefix}filter.mjs"></script>')
+
+
 def display_page(stage, tool, template, render_page):
     record = json.loads((stage/'data/rates.json').read_text())
     groups = [record,*record.get('also',[])]
@@ -33,7 +47,7 @@ def display_page(stage, tool, template, render_page):
 <div class="ledger"><p><a id="selected-guide" href="./{level.lower()}/">See all steps</a> · <a id="selected-range" href="./ranges/?a={level}">Compare another level</a></p><p class="small"><a id="selected-source" href="{h(record['sources']['en']['url'])}">{h(record['family'])} pay table · agreement expires {record['expiry']}</a></p><h3>Published rows behind this comparison</h3><p class="small">Rows sharing a date appear in Treasury Board order. The final row for each date is the rate used.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Effective date</th><th scope="col">Code</th><th scope="col">Adjustment</th><th scope="col" class="money">Annual CAD</th></tr></thead><tbody id="rows">{rows}</tbody></table></div>
 <div class="actions"><button type="button" id="copy" disabled>Copy comparison link</button><button type="button" id="download" disabled>Download comparison</button></div><p id="action-status" role="status"></p></div>'''
-    values = {'level-options':''.join(opt(k,k,k==level) for k in record['levels']),
+    values = {'scope':SCOPE, 'filter':job_filter('./'), 'level-options':''.join(opt(k,k,k==level) for k in record['levels']),
               'step-options':''.join(opt(i,i,i==step) for i in range(1,len(table[0]['amounts'])+1)),
               'bounds':table[0]['date']+' to '+record['expiry'],'result':markup,
               'checked':checked+' (UTC)','guides':nav('./'),
@@ -52,8 +66,8 @@ def display_page(stage, tool, template, render_page):
     range_template = (stage/'ranges.html').read_text()
     (stage/'ranges.html').unlink()
     latest = ''.join(f'<li><a href="../{k.lower()}/">{k}</a> · {money(rows[-1]["amounts"][0])} to {money(rows[-1]["amounts"][-1])} effective {rows[-1]["date"]}</li>' for g in groups for k,rows in g['levels'].items())
-    range_template = range_template.replace('<!-- latest -->',latest).replace('<!-- sources -->',values['sources']).replace('<!-- rate-data -->',values['rate-data']).replace('<!-- checked -->',checked)
-    (range_dir/'index.html').write_text(render_page(range_template,dict(tool,url=tool['url']+'ranges/',description='Compare historical Canadian federal salary ranges on one date. Find the first published step that meets a salary target and compare two rates.'),'../'))
+    range_template = range_template.replace('<!-- scope -->',SCOPE).replace('<!-- latest -->',latest).replace('<!-- sources -->',values['sources']).replace('<!-- rate-data -->',values['rate-data']).replace('<!-- checked -->',checked)
+    (range_dir/'index.html').write_text(render_page(range_template,dict(tool,url=tool['url']+'ranges/',description='Compare historical Canadian federal salary ranges on one date. Search by job or code. Find the steps nearest your target, see which levels reach it and compare two rates.'),'../'))
     urls.append('https://coolcode.ca'+tool['url']+'ranges/')
     for group in groups:
         write_levels(stage,tool,render_page,group,nav,urls)
@@ -69,17 +83,22 @@ def write_levels(stage,tool,render_page,record,nav,urls):
         title = f"{grade} federal salary by step | Canada, {final['date'][:4]} rates"
         description = (f"Treasury Board lists {money(final['amounts'][0])} to {money(final['amounts'][-1])} CAD "
                        f"per year across {steps} {grade} steps effective {final['date']}. "
-                       f"See each salary and earlier adjustments in the agreement expiring {record['expiry']}.")
+                       f"See each salary and earlier adjustments in the agreement ending {record['expiry']}.")
         head = ''.join(f'<th scope="col" class="money">Step {i}</th>' for i in range(1,steps+1))
         body = ''.join('<tr><th scope="row">'+r['date']+' · '+h(r['code'])+'</th><td>'+h(r['label'])+'</td>'+''.join('<td class="money">'+money(a)+'</td>' for a in r['amounts'])+'</tr>' for r in rows)
         links = ''.join(
             f'<li><a href="../?level={grade}&amp;step={i}&amp;from={defaults["from"]}&amp;to={final["date"]}">'
             f'<span>Step {i}</span><strong>{money(value)}</strong></a></li>'
             for i, value in enumerate(final['amounts'], 1))
+        note=''
+        if grade.startswith('NU-HOS-'):
+            alias=grade.replace('NU-HOS-','NU-CHN-')
+            note=(f'<p><strong>{alias} shares this table.</strong> Treasury Board lists the hospital and community health nursing rates together. '
+                  'Nurse practitioners should check the separate NU-PRA grid and transfer provisions in the agreement.</p>')
         detail = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · Pay Grid</title><meta name="description" content="{{{{DESCRIPTION}}}}"><link rel="stylesheet" href="../style.css">{{{{VISIT_COUNTER}}}}</head>
 <body data-tool-id="{{{{TOOL_ID}}}}"><header><div><a class="wordmark" href="../">{{{{TITLE}}}}</a></div><a href="https://coolcode.ca/">CoolCode</a></header><main>
 <section class="hero"><p class="eyebrow">{h(record["family"])} · Canada</p><h1>{grade} annual pay rates</h1><p class="intro">{description}</p>{{{{COMMITMENTS}}}}</section>
-<section class="guide-panel"><h2>{grade} annual salaries by step</h2>
+<section class="guide-panel"><h2>{grade} annual salaries by step</h2>{note}
 <p>These are the final rates in this agreement. For dates after {record['expiry']}, check the <a href="{h(record['sources']['en']['url'])}">Treasury Board pay table</a> for a later agreement.</p>
 <p>Choose your step to compare the same step across dates. You can change both dates in Pay Grid.</p>
 <ul class="step-list" aria-label="Annual CAD effective {final['date']}">{links}</ul>
@@ -87,7 +106,7 @@ def write_levels(stage,tool,render_page,record,nav,urls):
 <a class="primary" href="../?level={grade}&amp;step=1&amp;from={defaults['from']}&amp;to={defaults['to']}">Compare two dates for {grade}</a>
 <p>Read down one step column. When two rows share a date, the last applicable row gives the adjusted rate.</p>
 <div class="scroll" tabindex="0" aria-label="Scrollable {grade} annual rates table"><table class="guide-table"><thead><tr><th scope="col">Effective date · code</th><th scope="col">Adjustment</th>{head}</tr></thead><tbody>{body}</tbody></table></div></section>
-<section class="reference"><h2>Other salary levels</h2><a href="../ranges/?a={grade}">Compare {grade} with another level</a><nav>{nav('../')}</nav></section><section id="sources"><h2>Source and dates</h2><p>English and French annual tables checked {checked} (UTC). These are annual salary rates for this classification and agreement. An individual’s actual pay depends on their employer, level and step.</p>
+<section class="reference"><h2>Other salary levels</h2><a href="../ranges/?a={grade}">Compare {grade} with another level</a>{job_filter('../')}<nav>{nav('../')}</nav></section><section id="sources"><h2>Source and dates</h2><p>English and French annual tables checked {checked} (UTC). These are annual salary rates for this classification and agreement. An individual’s actual pay depends on their employer, level and step.</p>
 <p><a href="{h(record['sources']['en']['url'])}">Treasury Board pay table (English)</a> · <a lang="fr" href="{h(record['sources']['fr']['url'])}">Taux de rémunération (français)</a></p></section></main><footer><a href="{{{{SOURCE_URL}}}}">Source code</a>{{{{ISSUE_LINK}}}}</footer></body></html>"""
         folder=stage/grade.lower()
         folder.mkdir()

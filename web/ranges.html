@@ -6,18 +6,20 @@
 <main><section class="hero"><p class="eyebrow">Federal public service · Annual base pay in CAD</p><h1>Where do the salaries overlap?</h1>
 <p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}</section>
 <div id="interactive" hidden>
-<section class="reference"><h2>Pick a day in the saved agreements</h2>
+<section class="reference"><h2>Find a federal salary</h2>
 <div class="controls"><div><label for="day">Compare on</label><input type="date" id="day" required></div><div><label for="target">Annual target in dollars (optional)</label><input id="target" type="number" min="0" step="any" placeholder="Any salary"></div></div>
-<div class="actions"><button id="common">Last day all groups overlap</button><button id="six">$100,000 and up</button><button id="clear">Clear target</button></div>
-<p id="coverage" role="status"></p><a id="jump" href="#bands">See the salary chart ↓</a><p class="small">Only agreements covering this date appear. The last adjustment on each effective date wins. These historical figures exclude overtime, allowances and deductions.</p></section>
+<label for="occupation">Narrow by work or code (optional)</label><input type="search" id="occupation" placeholder="Try nurse, customs, biologist or IT-02">
+<div class="actions"><button id="common">Last day all groups overlap</button><button id="six">Try $100,000</button><button id="reset">Show all jobs</button><button id="clear">Clear target</button></div>
+<p id="coverage" role="status"></p><a id="to-near" href="#near" hidden>See closest steps ↓</a> <a id="jump" href="#bands">See the salary chart ↓</a><p class="small">Only agreements covering this date appear. The final adjustment on each effective date gives the rate shown. These historical figures exclude overtime, allowances and deductions.</p></section>
 <div id="results">
+<section id="near" class="reference" hidden><h2>Which steps come closest?</h2><p id="near-note" role="status"></p><ol id="nearest"></ol><a href="#bands">See ranges that meet or exceed the target ↓</a></section>
 <section class="reference pair" id="pair"><h2>Compare two exact steps</h2>
 <div class="controls"><div class="twocol"><div><label for="a">First level</label><select id="a"></select></div><div><label for="sa">Step</label><select id="sa"></select></div></div>
 <div class="twocol"><div><label for="b">Second level</label><select id="b"></select></div><div><label for="sb">Step</label><select id="sb"></select></div></div></div>
 <div class="controls" id="figures"></div><p class="delta" id="gap" role="status"></p><p class="small">Steps have different meanings across levels. A salary gap does not predict a promotion or starting offer.</p></section>
 <section class="reference" id="bands"><h2>Which levels meet your target?</h2><a href="#day">Change the date or target ↑</a><p>Each dot marks a published step, from the lowest to the highest salary on the same scale. With a target, the gold dot marks the first qualifying step. Open a level for all its rates.</p>
 <p id="matches" role="status"></p><div id="chart"></div></section></div>
-<p class="small">Calculations run here. Copy the address bar to share the date, target and both steps. The target filters the chart only.</p></div>
+<p class="small">Calculations run here. Copy the address bar to share the date, search, target and steps. You can compare any two covered levels even when the chart is filtered.</p></div>
 <details class="reference" id="latest" open><summary>Final rates in each agreement, effective on different dates</summary><ul><!-- latest --></ul></details>
-<section id="sources"><h2>Coverage and sources</h2><p>Treasury Board annual fixed steps, checked in English and French on <!-- checked --> (UTC). The schedules have stated expiry dates. Check the publisher for subsequent agreements. Developmental scales, AS-08 and PM-07 ranges without numbered steps, separate agencies and unlisted groups are outside this comparison.</p><!-- sources --></section>
+<section id="sources"><h2>Coverage and sources</h2><p>Treasury Board annual fixed steps, checked in English and French on <!-- checked --> (UTC). The schedules have stated expiry dates. Check the publisher for subsequent agreements. <!-- scope --></p><!-- sources --></section>
 </main><footer><a href="../">Pay Grid</a><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer><!-- rate-data --></body></html>

@@ -1,7 +1,7 @@
 {
   "id": "paygrid",
   "title": "Pay Grid",
-  "description": "Explore federal pay ranges for technology, economics, administration, program and clerical jobs. Compare steps, salaries and dates.",
+  "description": "Find historical federal salaries by job or code, from border services and nursing to engineering and IT. Compare two dates, two jobs or the steps closest to a target.",
   "category": "money",
   "tags": [
     "Canada",
@@ -15,7 +15,22 @@
     "CR",
     "federal wages",
     "pay scale",
-    "salary bands"
+    "salary bands",
+    "border services",
+    "customs",
+    "correctional services",
+    "nurses",
+    "medicine",
+    "psychology",
+    "engineering",
+    "biology",
+    "science",
+    "salary comparison",
+    "FB",
+    "CX",
+    "NU-HOS",
+    "NU-CHN",
+    "EN-ENG"
   ],
   "icon": "wallet",
   "url": "/paygrid/",
@@ -25,7 +40,7 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Monthly source check",
-    "detail": "Treasury Board’s English and French IT, EC and selected Program and Administrative Services agreement tables give dated annual salaries by level and step."
+    "detail": "Treasury Board collective agreements give annual base salaries by level, step and effective date. Pay Grid checks selected schedules in English and French."
   },
   "use_cases": [
     {
@@ -47,6 +62,30 @@
     {
       "path": "cr-04/",
       "title": "CR-04 clerical salaries"
+    },
+    {
+      "path": "fb-03/",
+      "title": "FB-03 border services salaries"
+    },
+    {
+      "path": "cx-01/",
+      "title": "CX-01 correctional services salaries"
+    },
+    {
+      "path": "nu-hos-04/",
+      "title": "NU-HOS-04 and NU-CHN-04 nursing salaries"
+    },
+    {
+      "path": "bi-02/",
+      "title": "BI-02 biological sciences salaries"
+    },
+    {
+      "path": "en-eng-02/",
+      "title": "EN-ENG-02 engineering salaries"
+    },
+    {
+      "path": "md-mof-01/",
+      "title": "MD-MOF-01 medical officer salaries"
     }
   ]
 }

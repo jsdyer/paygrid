@@ -18,3 +18,18 @@
 .track b.hit{width:15px;height:15px;background:#ffcb52;border:2px solid #573a05;z-index:1}
 .axis{z-index:2}summary{cursor:pointer;font-weight:650}#pair{scroll-margin-top:6rem}
 @media(max-width:600px){.controls{grid-template-columns:minmax(0,1fr)}.workbench form{display:block}.workbench form label{margin-top:.55rem}.workbench form button{margin-top:.4rem}}
+[hidden]{display:none!important}
+#browse,#near,#bands,#day{scroll-margin-top:6rem}
+#nearest{list-style:none;margin:.5rem 0 1rem;padding:0}
+#nearest li{display:grid;grid-template-columns:minmax(0,1fr) minmax(7rem,.4fr) auto;align-items:center;gap:.4rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+#nearest li:first-child{border-top:3px solid var(--forest)}
+#nearest strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
+#nearest small{display:block}
+#nearest div>a{font-weight:700}
+.examples{margin-bottom:0}.examples a{display:inline-block}
+#lookup{max-width:32rem}
+.level-set a{padding:.18rem .25rem}
+.hero h1,.reference,.guide-panel,.guide-panel h2{overflow-wrap:anywhere}
+@media(max-width:600px){#nearest li{grid-template-columns:minmax(0,1fr) auto}#nearest li>a{grid-column:1/-1}#nearest li>div+div{text-align:right}}
+
+#to-near{display:inline-block;margin-right:1.2rem}#near a,#jump,#to-near{line-height:1.8}

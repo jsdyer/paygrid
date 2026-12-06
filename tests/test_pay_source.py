@@ -42,3 +42,27 @@ class MoreGroups(unittest.TestCase):
         record['levels']['AS-02']=record['levels']['AS-01']
         with self.assertRaisesRegex(ValueError,'lost earlier'):
             collect_all(cfg,source,'stamp',record)
+
+class MoreFormats(unittest.TestCase):
+    def test_french_adjustment_before_first_of_month_and_compound_level(self):
+        def source(lang):
+            raw=fixture(lang).decode().replace('IT-02','EN-ENG-2')
+            raw=raw.replace('December 22, 2024','October 1, 2024')
+            raw=raw.replace('22 décembre 2024 – Rajustement salarial','Rajustement salarial - 1er octobre 2024')
+            return raw.replace('22 décembre 2024','1er octobre 2024').encode()
+        g=capture(dict(CONFIG,levels=['EN-ENG-02']),{k:source(k) for k in ('en','fr')},'stamp')
+        row=g['levels']['EN-ENG-02'][-1]
+        self.assertEqual((row['date'],row['label_fr']),('2024-10-01','Rajustement salarial'))
+
+    def test_nursing_captions_must_pair_same_level(self):
+        source={k:fixture(k).replace(b'IT-02',b'NU-HOS-2 / NU-CHN-2') for k in ('en','fr')}
+        spec=dict(CONFIG,levels=['NU-HOS-02'])
+        self.assertEqual(list(capture(spec,source,'stamp')['levels']),['NU-HOS-02'])
+        source['fr']=source['fr'].replace(b'NU-CHN-2',b'NU-CHN-3')
+        with self.assertRaisesRegex(ValueError,'coverage'):
+            capture(spec,source,'stamp')
+
+    def test_correctional_unit_heading_required(self):
+        source={k:fixture(k).replace(b'IT-02',b'CX-02') for k in ('en','fr')}
+        with self.assertRaisesRegex(ValueError,'annual dollar'):
+            capture(dict(CONFIG,levels=['CX-02']),source,'stamp')
