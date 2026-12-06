@@ -2,9 +2,126 @@
   "agreement": "Information Technology (IT)",
   "code": "303",
   "expiry": "2025-12-21",
-  "levels": ["IT-01", "IT-02", "IT-03", "IT-04", "IT-05"],
+  "levels": [
+    "IT-01",
+    "IT-02",
+    "IT-03",
+    "IT-04",
+    "IT-05"
+  ],
   "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/it.html",
   "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/it.html",
   "anchor": "rates-it",
-  "default": {"level":"IT-02","step":1,"from":"2023-12-22","to":"2024-12-22"}
+  "default": {
+    "level": "IT-02",
+    "step": 1,
+    "from": "2023-12-22",
+    "to": "2024-12-22"
+  },
+  "also": [
+    {
+      "agreement": "Economics and Social Science Services",
+      "family": "Economics and Social Science Services",
+      "code": "231",
+      "expiry": "2026-06-21",
+      "levels": [
+        "EC-01",
+        "EC-02",
+        "EC-03",
+        "EC-04",
+        "EC-05",
+        "EC-06",
+        "EC-07",
+        "EC-08"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/ec.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/ec.html",
+      "anchor": "rates-ec",
+      "exclude": [],
+      "default": {
+        "level": "EC-05",
+        "step": 1,
+        "from": "2024-06-22",
+        "to": "2025-06-22"
+      }
+    },
+    {
+      "agreement": "Program and Administrative Services",
+      "family": "Administrative Services",
+      "code": "301/305/308/310/501/502/503/504/505",
+      "expiry": "2025-06-20",
+      "levels": [
+        "AS-01",
+        "AS-02",
+        "AS-03",
+        "AS-04",
+        "AS-05",
+        "AS-06",
+        "AS-07"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/pa.html",
+      "anchor": "rates-as",
+      "exclude": [
+        "AS-08"
+      ],
+      "default": {
+        "level": "AS-02",
+        "step": 1,
+        "from": "2023-06-21",
+        "to": "2024-06-21"
+      }
+    },
+    {
+      "agreement": "Program and Administrative Services",
+      "family": "Programme Administration",
+      "code": "301/305/308/310/501/502/503/504/505",
+      "expiry": "2025-06-20",
+      "levels": [
+        "PM-01",
+        "PM-02",
+        "PM-03",
+        "PM-04",
+        "PM-05",
+        "PM-06"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/pa.html",
+      "anchor": "rates-pm",
+      "exclude": [
+        "PM-07"
+      ],
+      "default": {
+        "level": "PM-04",
+        "step": 1,
+        "from": "2023-06-21",
+        "to": "2024-06-21"
+      }
+    },
+    {
+      "agreement": "Program and Administrative Services",
+      "family": "Clerical and Regulatory",
+      "code": "301/305/308/310/501/502/503/504/505",
+      "expiry": "2025-06-20",
+      "levels": [
+        "CR-01",
+        "CR-02",
+        "CR-03",
+        "CR-04",
+        "CR-05",
+        "CR-06",
+        "CR-07"
+      ],
+      "en": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html",
+      "fr": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/pa.html",
+      "anchor": "rates-cr",
+      "exclude": [],
+      "default": {
+        "level": "CR-04",
+        "step": 1,
+        "from": "2023-06-21",
+        "to": "2024-06-21"
+      }
+    }
+  ]
 }

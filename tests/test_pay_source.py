@@ -29,3 +29,16 @@ class PayRows(unittest.TestCase):
     def test_missing_row_does_not_become_zero(self):
         with self.assertRaises(ValueError):
             capture(CONFIG,{'en':fixture('en').replace(b'<td>85,854</td>',b'<td></td>'),'fr':fixture('fr')},'stamp')
+
+class MoreGroups(unittest.TestCase):
+    def test_cross_language_dashes_and_single_digits(self):
+        from collect import collect_all
+        cfg=dict(CONFIG,levels=['AS-01'])
+        def source(url):
+            lang=url[-2:]
+            return fixture(lang).decode().replace('IT-02:', 'AS‐1 –').replace('IT-02 -','AS-1 -').replace('Code:', 'Codes:').encode()
+        record=collect_all(cfg,source,'stamp')
+        self.assertEqual(record['levels']['AS-01'][-1]['amounts'],[85854])
+        record['levels']['AS-02']=record['levels']['AS-01']
+        with self.assertRaisesRegex(ValueError,'lost earlier'):
+            collect_all(cfg,source,'stamp',record)

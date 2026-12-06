@@ -1,14 +1,21 @@
 {
   "id": "paygrid",
   "title": "Pay Grid",
-  "description": "Look up Treasury Board IT annual pay rates by level and step, compare two dates and see the published adjustments in order.",
+  "description": "Explore federal pay ranges for technology, economics, administration, program and clerical jobs. Compare steps, salaries and dates.",
   "category": "money",
   "tags": [
     "Canada",
     "salary",
     "Treasury Board",
     "IT",
-    "public service"
+    "public service",
+    "EC",
+    "AS",
+    "PM",
+    "CR",
+    "federal wages",
+    "pay scale",
+    "salary bands"
   ],
   "icon": "wallet",
   "url": "/paygrid/",
@@ -18,6 +25,28 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Monthly source check",
-    "detail": "Treasury Board’s English and French IT agreement tables provide annual salary rates by classification, step, effective date and adjustment order."
-  }
+    "detail": "Treasury Board’s English and French IT, EC and selected Program and Administrative Services agreement tables give dated annual salaries by level and step."
+  },
+  "use_cases": [
+    {
+      "path": "ranges/",
+      "title": "Compare federal salary ranges and find the first step above a target"
+    },
+    {
+      "path": "ec-05/",
+      "title": "EC-05 economics and social science salaries"
+    },
+    {
+      "path": "as-02/",
+      "title": "AS-02 administrative salaries"
+    },
+    {
+      "path": "pm-04/",
+      "title": "PM-04 programme administration salaries"
+    },
+    {
+      "path": "cr-04/",
+      "title": "CR-04 clerical salaries"
+    }
+  ]
 }

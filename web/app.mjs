@@ -1,10 +1,24 @@
 import {compareRates} from './model.mjs';
 
-const data = JSON.parse(document.querySelector('#rate-data').textContent);
+const root = JSON.parse(document.querySelector('#rate-data').textContent);
 const $ = id => document.getElementById(id);
 const money = value => '$'+value.toLocaleString('en-CA');
 const params = new URL(location.href).searchParams;
-let current;
+const groups = [root,...root.also];
+let current, data;
+function chooseGroup(group, initial) {
+  data=group;
+  const first=data.levels[data.default.level][0].date;
+  $('group').value=data.default.level;
+  $('level').replaceChildren(...Object.keys(data.levels).map(k=>new Option(k,k)));
+  $('level').value=(initial && params.get('level')) || data.default.level;
+  populateSteps(initial ? params.get('step') ?? data.default.step : data.default.step);
+  $('bounds').textContent=first+' to '+data.expiry;
+  for (const key of ['from','to']) {
+    $(key).min=first; $(key).max=data.expiry;
+    $(key).value=initial ? params.get(key) ?? data.default[key] : data.default[key];
+  }
+}
 
 function populateSteps(value) {
   const last = data.levels[$('level').value]?.[0].amounts.length ?? 0;
@@ -22,6 +36,10 @@ function render(updateUrl) {
     current = compareRates(data,pick);
     $('comparison').hidden = false;
     $('error').hidden = true;
+    $('selected-source').href=data.sources.en.url;
+    $('selected-source').textContent=data.family+' pay table · agreement expires '+data.expiry;
+    $('selected-guide').href='./'+current.level.toLowerCase()+'/';
+    $('selected-range').href='./ranges/?a='+current.level+'&sa='+current.step+'&date='+current.to;
     $('result-title').textContent = current.level+' · Step '+current.step;
     for (const [key,amount,effective] of [['from',current.first,current.firstEffective],['to',current.second,current.secondEffective]]) {
       $(key+'-label').textContent = current[key]; $(key+'-amount').textContent = money(amount);
@@ -49,9 +67,8 @@ function render(updateUrl) {
     $('copy').disabled = $('download').disabled = true;
   }
 }
-$('level').value = params.get('level') ?? data.default.level;
-populateSteps(params.get('step') ?? data.default.step);
-for (const key of ['from','to']) $(key).value = params.get(key) ?? data.default[key];
+chooseGroup(groups.find(g=>Object.hasOwn(g.levels,params.get('level'))) ?? root,true);
+$('group').onchange=()=>{chooseGroup(groups.find(g=>g.default.level===$('group').value),false);render(true);};
 $('level').onchange = () => {
   const last = data.levels[$('level').value][0].amounts.length;
   populateSteps(Math.min(last,Math.max(1,Number($('step').value))));

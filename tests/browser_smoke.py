@@ -69,6 +69,30 @@ def smoke():
                 assert page.locator('#level').input_value()=='IT-04'
                 assert page.locator('#step').input_value()==str(len(last['amounts']))
                 assert page.locator('#to-amount').inner_text()==f"${last['amounts'][-1]:,}"
+                page.locator('#group').select_option('EC-05')
+                assert page.locator('#to-amount').inner_text()=='$100,265'
+                assert page.locator('#selected-source').get_attribute('href').endswith('#rates-ec')
+                page.reload()
+                assert page.locator('#group').input_value()=='EC-05'
+                page.goto(root+'ranges/?target=100000')
+                assert '33 levels' in page.locator('#coverage').inner_text()
+                assert page.locator('.band .hit').count()>0
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.locator('.band').filter(has_text='IT-02').locator('a').last.click()
+                assert page.locator('#b').input_value()=='IT-02'
+                assert page.locator('#sb').input_value()=='7'
+                assert '$16,481' in page.locator('#gap').inner_text()
+                page.reload()
+                assert page.locator('#sb').input_value()=='7'
+                page.locator('#day').fill('2025-06-22')
+                page.locator('#day').press('Tab')
+                assert '13 levels' in page.locator('#coverage').inner_text()
+                page.locator('#clear').click()
+                assert page.locator('.band').count()==13
+                page.screenshot(path=str(out/'ranges.png'))
+                page.goto(root+'pm-04/')
+                page.locator('.step-list a').last.click()
+                assert page.locator('#to-amount').inner_text()=='$87,108'
                 assert not errors,errors
                 browser.close()
         finally:server.shutdown()

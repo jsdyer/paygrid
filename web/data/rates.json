@@ -1,9 +1,10 @@
 {
+ "family": "Information Technology (IT)",
  "schema": 1,
  "agreement": "Information Technology (IT)",
  "group_code": "303",
  "expiry": "2025-12-21",
- "checked_at": "2026-12-04T18:20:10+00:00",
+ "checked_at": "2026-12-06T20:17:46+00:00",
  "currency": "CAD",
  "unit": "annual salary",
  "default": {
@@ -15,11 +16,11 @@
  "sources": {
   "en": {
    "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/it.html#rates-it",
-   "sha256": "89acb022b8f3a4a2316a7e40c8802cefd464e36be3b27c214485671b5acef104"
+   "sha256": "b33844cb697bd726a1aa043b2166e474899497ebdd9018495791dab387dc99e2"
   },
   "fr": {
    "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/it.html#rates-it",
-   "sha256": "5bcccf1bcb66515576fcb9f0df57116a66b6065749e3414aebf7bdc700e75802"
+   "sha256": "ead8a5d84ab0764be55a0f700848fc33b1098be40580b643a30e19f3a177c6d5"
   }
  },
  "levels": {
@@ -762,5 +763,2887 @@
     "label_fr": "Rajustement salarial"
    }
   ]
- }
+ },
+ "also": [
+  {
+   "family": "Economics and Social Science Services",
+   "schema": 1,
+   "agreement": "Economics and Social Science Services",
+   "group_code": "231",
+   "expiry": "2026-06-21",
+   "checked_at": "2026-12-06T20:17:46+00:00",
+   "currency": "CAD",
+   "unit": "annual salary",
+   "default": {
+    "level": "EC-05",
+    "step": 1,
+    "from": "2024-06-22",
+    "to": "2025-06-22"
+   },
+   "sources": {
+    "en": {
+     "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/ec.html#rates-ec",
+     "sha256": "eb14cf34c237057297f91707b2a923feb37feff3687499bf4e338a33c2132389"
+    },
+    "fr": {
+     "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/ec.html#rates-ec",
+     "sha256": "fb2af79fde2d9e8aa55e82162fbd18a5dd19782e0993e1a5305b0d42d48b836e"
+    }
+   },
+   "levels": {
+    "EC-01": [
+     {
+      "date": "2021-06-22",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       55567,
+       57508,
+       59527,
+       62441,
+       64597
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       57512,
+       59521,
+       61610,
+       64626,
+       66858
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       58231,
+       60265,
+       62380,
+       65434,
+       67694
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       59978,
+       62073,
+       64251,
+       67397,
+       69725
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       60278,
+       62383,
+       64572,
+       67734,
+       70074
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       61484,
+       63631,
+       65863,
+       69089,
+       71475
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       61638,
+       63790,
+       66028,
+       69262,
+       71654
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2025-06-22",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       62871,
+       65066,
+       67349,
+       70647,
+       73087
+      ],
+      "label_fr": "Taux publié"
+     }
+    ],
+    "EC-02": [
+     {
+      "date": "2021-06-22",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       62168,
+       63675,
+       65905,
+       68898,
+       71275
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       64344,
+       65904,
+       68212,
+       71309,
+       73770
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       65148,
+       66728,
+       69065,
+       72200,
+       74692
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       67102,
+       68730,
+       71137,
+       74366,
+       76933
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       67438,
+       69074,
+       71493,
+       74738,
+       77318
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       68787,
+       70455,
+       72923,
+       76233,
+       78864
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       68959,
+       70631,
+       73105,
+       76424,
+       79061
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2025-06-22",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       70338,
+       72044,
+       74567,
+       77952,
+       80642
+      ],
+      "label_fr": "Taux publié"
+     }
+    ],
+    "EC-03": [
+     {
+      "date": "2021-06-22",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       68666,
+       70623,
+       72581,
+       75105,
+       77696
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       71069,
+       73095,
+       75121,
+       77734,
+       80415
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       71957,
+       74009,
+       76060,
+       78706,
+       81420
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       74116,
+       76229,
+       78342,
+       81067,
+       83863
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       74487,
+       76610,
+       78734,
+       81472,
+       84282
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       75977,
+       78142,
+       80309,
+       83101,
+       85968
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       76167,
+       78337,
+       80510,
+       83309,
+       86183
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2025-06-22",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       77690,
+       79904,
+       82120,
+       84975,
+       87907
+      ],
+      "label_fr": "Taux publié"
+     }
+    ],
+    "EC-04": [
+     {
+      "date": "2021-06-22",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       74122,
+       76658,
+       79309,
+       82916,
+       85778
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       76716,
+       79341,
+       82085,
+       85818,
+       88780
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       77675,
+       80333,
+       83111,
+       86891,
+       89890
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       80005,
+       82743,
+       85604,
+       89498,
+       92587
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       80405,
+       83157,
+       86032,
+       89945,
+       93050
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       82013,
+       84820,
+       87753,
+       91744,
+       94911
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       82218,
+       85032,
+       87972,
+       91973,
+       95148
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2025-06-22",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       83862,
+       86733,
+       89731,
+       93812,
+       97051
+      ],
+      "label_fr": "Taux publié"
+     }
+    ],
+    "EC-05": [
+     {
+      "date": "2021-06-22",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       88618,
+       91323,
+       94307,
+       98600,
+       101999
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       91720,
+       94519,
+       97608,
+       102051,
+       105569
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       92867,
+       95700,
+       98828,
+       103327,
+       106889
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       95653,
+       98571,
+       101793,
+       106427,
+       110096
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       96131,
+       99064,
+       102302,
+       106959,
+       110646
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       98054,
+       101045,
+       104348,
+       109098,
+       112859
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       98299,
+       101298,
+       104609,
+       109371,
+       113141
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2025-06-22",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       100265,
+       103324,
+       106701,
+       111558,
+       115404
+      ],
+      "label_fr": "Taux publié"
+     }
+    ],
+    "EC-06": [
+     {
+      "date": "2021-06-22",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       100121,
+       103629,
+       107357,
+       112241,
+       116116
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       103625,
+       107256,
+       111114,
+       116169,
+       120180
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       104920,
+       108597,
+       112503,
+       117621,
+       121682
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       108068,
+       111855,
+       115878,
+       121150,
+       125332
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       108608,
+       112414,
+       116457,
+       121756,
+       125959
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       110780,
+       114662,
+       118786,
+       124191,
+       128478
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       111057,
+       114949,
+       119083,
+       124501,
+       128799
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2025-06-22",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       113278,
+       117248,
+       121465,
+       126991,
+       131375
+      ],
+      "label_fr": "Taux publié"
+     }
+    ],
+    "EC-07": [
+     {
+      "date": "2021-06-22",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       113124,
+       116540,
+       120071,
+       125538,
+       129869
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       117083,
+       120619,
+       124273,
+       129932,
+       134414
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       118547,
+       122127,
+       125826,
+       131556,
+       136094
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       122103,
+       125791,
+       129601,
+       135503,
+       140177
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       122714,
+       126420,
+       130249,
+       136181,
+       140878
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       125168,
+       128948,
+       132854,
+       138905,
+       143696
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       125481,
+       129270,
+       133186,
+       139252,
+       144055
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2025-06-22",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       127991,
+       131855,
+       135850,
+       142037,
+       146936
+      ],
+      "label_fr": "Taux publié"
+     }
+    ],
+    "EC-08": [
+     {
+      "date": "2021-06-22",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       122991,
+       126397,
+       129972,
+       135882,
+       140571
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       127296,
+       130821,
+       134521,
+       140638,
+       145491
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-22",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       128887,
+       132456,
+       136203,
+       142396,
+       147310
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       132754,
+       136430,
+       140289,
+       146668,
+       151729
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-22",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       133418,
+       137112,
+       140990,
+       147401,
+       152488
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       136086,
+       139854,
+       143810,
+       150349,
+       155538
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-22",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       136426,
+       140204,
+       144170,
+       150725,
+       155927
+      ],
+      "label_fr": "Ajustement salarial"
+     },
+     {
+      "date": "2025-06-22",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       139155,
+       143008,
+       147053,
+       153740,
+       159046
+      ],
+      "label_fr": "Taux publié"
+     }
+    ]
+   }
+  },
+  {
+   "family": "Administrative Services",
+   "schema": 1,
+   "agreement": "Program and Administrative Services",
+   "group_code": "301/305/308/310/501/502/503/504/505",
+   "expiry": "2025-06-20",
+   "checked_at": "2026-12-06T20:17:46+00:00",
+   "currency": "CAD",
+   "unit": "annual salary",
+   "default": {
+    "level": "AS-02",
+    "step": 1,
+    "from": "2023-06-21",
+    "to": "2024-06-21"
+   },
+   "sources": {
+    "en": {
+     "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html#rates-as",
+     "sha256": "274659ef8533c9e568dd13ea927675bc4dc0ee30ca58d9aee929de03ffbd8011"
+    },
+    "fr": {
+     "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/pa.html#rates-as",
+     "sha256": "6d0b23ffb8e7deddd35f51424afa4fa7da31a1b3f6a21044adee205704e5e314"
+    }
+   },
+   "levels": {
+    "AS-01": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       54878,
+       56965,
+       59129,
+       61379
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       55701,
+       57819,
+       60016,
+       62300
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       57651,
+       59843,
+       62117,
+       64481
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       58372,
+       60591,
+       62893,
+       65287
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       60123,
+       62409,
+       64780,
+       67246
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       60424,
+       62721,
+       65104,
+       67582
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       61632,
+       63975,
+       66406,
+       68934
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       61786,
+       64135,
+       66572,
+       69106
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "AS-02": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       61152,
+       63474,
+       65887
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       62069,
+       64426,
+       66875
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       64241,
+       66681,
+       69216
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       65044,
+       67515,
+       70081
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       66995,
+       69540,
+       72183
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       67330,
+       69888,
+       72544
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       68677,
+       71286,
+       73995
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       68849,
+       71464,
+       74180
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "AS-03": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       65547,
+       68035,
+       70622
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       66530,
+       69056,
+       71681
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       68859,
+       71473,
+       74190
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       69720,
+       72366,
+       75117
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       71812,
+       74537,
+       77371
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       72171,
+       74910,
+       77758
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       73614,
+       76408,
+       79313
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       73798,
+       76599,
+       79511
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "AS-04": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       71599,
+       74319,
+       77368
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       72673,
+       75434,
+       78529
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       75217,
+       78074,
+       81278
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       76157,
+       79050,
+       82294
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       78442,
+       81422,
+       84763
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       78834,
+       81829,
+       85187
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       80411,
+       83466,
+       86891
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       80612,
+       83675,
+       87108
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "AS-05": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       85476,
+       88724,
+       92412
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       86758,
+       90055,
+       93798
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       89795,
+       93207,
+       97081
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       90917,
+       94372,
+       98295
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       93645,
+       97203,
+       101244
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       94113,
+       97689,
+       101750
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       95995,
+       99643,
+       103785
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       96235,
+       99892,
+       104044
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "AS-06": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       95209,
+       98828,
+       102712
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       96637,
+       100310,
+       104253
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       100019,
+       103821,
+       107902
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       101269,
+       105119,
+       109251
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       104307,
+       108273,
+       112529
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       104829,
+       108814,
+       113092
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       106926,
+       110990,
+       115354
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       107193,
+       111267,
+       115642
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "AS-07": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       100220,
+       104033,
+       107980,
+       111226,
+       114592
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       101723,
+       105593,
+       109600,
+       112894,
+       116311
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       105283,
+       109289,
+       113436,
+       116845,
+       120382
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       106599,
+       110655,
+       114854,
+       118306,
+       121887
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       109797,
+       113975,
+       118300,
+       121855,
+       125544
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       110346,
+       114545,
+       118892,
+       122464,
+       126172
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       112553,
+       116836,
+       121270,
+       124913,
+       128695
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       112834,
+       117128,
+       121573,
+       125225,
+       129017
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ]
+   }
+  },
+  {
+   "family": "Programme Administration",
+   "schema": 1,
+   "agreement": "Program and Administrative Services",
+   "group_code": "301/305/308/310/501/502/503/504/505",
+   "expiry": "2025-06-20",
+   "checked_at": "2026-12-06T20:17:46+00:00",
+   "currency": "CAD",
+   "unit": "annual salary",
+   "default": {
+    "level": "PM-04",
+    "step": 1,
+    "from": "2023-06-21",
+    "to": "2024-06-21"
+   },
+   "sources": {
+    "en": {
+     "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html#rates-pm",
+     "sha256": "274659ef8533c9e568dd13ea927675bc4dc0ee30ca58d9aee929de03ffbd8011"
+    },
+    "fr": {
+     "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/pa.html#rates-pm",
+     "sha256": "6d0b23ffb8e7deddd35f51424afa4fa7da31a1b3f6a21044adee205704e5e314"
+    }
+   },
+   "levels": {
+    "PM-01": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       54878,
+       56965,
+       59129,
+       61379
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       55701,
+       57819,
+       60016,
+       62300
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       57651,
+       59843,
+       62117,
+       64481
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       58372,
+       60591,
+       62893,
+       65287
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       60123,
+       62409,
+       64780,
+       67246
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       60424,
+       62721,
+       65104,
+       67582
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       61632,
+       63975,
+       66406,
+       68934
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       61786,
+       64135,
+       66572,
+       69106
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "PM-02": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       61152,
+       63474,
+       65887
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       62069,
+       64426,
+       66875
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       64241,
+       66681,
+       69216
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       65044,
+       67515,
+       70081
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       66995,
+       69540,
+       72183
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       67330,
+       69888,
+       72544
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       68677,
+       71286,
+       73995
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       68849,
+       71464,
+       74180
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "PM-03": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       65547,
+       68035,
+       70622
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       66530,
+       69056,
+       71681
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       68859,
+       71473,
+       74190
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       69720,
+       72366,
+       75117
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       71812,
+       74537,
+       77371
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       72171,
+       74910,
+       77758
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       73614,
+       76408,
+       79313
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       73798,
+       76599,
+       79511
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "PM-04": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       71599,
+       74319,
+       77368
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       72673,
+       75434,
+       78529
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       75217,
+       78074,
+       81278
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       76157,
+       79050,
+       82294
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       78442,
+       81422,
+       84763
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       78834,
+       81829,
+       85187
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       80411,
+       83466,
+       86891
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       80612,
+       83675,
+       87108
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "PM-05": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       85476,
+       88724,
+       92412
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       86758,
+       90055,
+       93798
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       89795,
+       93207,
+       97081
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       90917,
+       94372,
+       98295
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       93645,
+       97203,
+       101244
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       94113,
+       97689,
+       101750
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       95995,
+       99643,
+       103785
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       96235,
+       99892,
+       104044
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "PM-06": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       100220,
+       104033,
+       107980,
+       111226,
+       114592
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       101723,
+       105593,
+       109600,
+       112894,
+       116311
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       105283,
+       109289,
+       113436,
+       116845,
+       120382
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       106599,
+       110655,
+       114854,
+       118306,
+       121887
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       109797,
+       113975,
+       118300,
+       121855,
+       125544
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       110346,
+       114545,
+       118892,
+       122464,
+       126172
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       112553,
+       116836,
+       121270,
+       124913,
+       128695
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       112834,
+       117128,
+       121573,
+       125225,
+       129017
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ]
+   }
+  },
+  {
+   "family": "Clerical and Regulatory",
+   "schema": 1,
+   "agreement": "Program and Administrative Services",
+   "group_code": "301/305/308/310/501/502/503/504/505",
+   "expiry": "2025-06-20",
+   "checked_at": "2026-12-06T20:17:46+00:00",
+   "currency": "CAD",
+   "unit": "annual salary",
+   "default": {
+    "level": "CR-04",
+    "step": 1,
+    "from": "2023-06-21",
+    "to": "2024-06-21"
+   },
+   "sources": {
+    "en": {
+     "url": "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html#rates-cr",
+     "sha256": "274659ef8533c9e568dd13ea927675bc4dc0ee30ca58d9aee929de03ffbd8011"
+    },
+    "fr": {
+     "url": "https://www.canada.ca/fr/secretariat-conseil-tresor/sujets/remuneration/conventions-collectives/pa.html#rates-cr",
+     "sha256": "6d0b23ffb8e7deddd35f51424afa4fa7da31a1b3f6a21044adee205704e5e314"
+    }
+   },
+   "levels": {
+    "CR-01": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       37257,
+       38033,
+       38821,
+       39608,
+       40376,
+       41162
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       37816,
+       38603,
+       39403,
+       40202,
+       40982,
+       41779
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       39140,
+       39954,
+       40782,
+       41609,
+       42416,
+       43241
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       39629,
+       40453,
+       41292,
+       42129,
+       42946,
+       43782
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       40818,
+       41667,
+       42531,
+       43393,
+       44234,
+       45095
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       41022,
+       41875,
+       42744,
+       43610,
+       44455,
+       45320
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       41842,
+       42713,
+       43599,
+       44482,
+       45344,
+       46226
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       41947,
+       42820,
+       43708,
+       44593,
+       45457,
+       46342
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "CR-02": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       40439,
+       41373,
+       42292,
+       43215
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       41046,
+       41994,
+       42926,
+       43863
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       42483,
+       43464,
+       44428,
+       45398
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       43014,
+       44007,
+       44983,
+       45965
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       44304,
+       45327,
+       46332,
+       47344
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       44526,
+       45554,
+       46564,
+       47581
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       45417,
+       46465,
+       47495,
+       48533
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       45531,
+       46581,
+       47614,
+       48654
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "CR-03": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       45869,
+       47071,
+       48274,
+       49478
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       46557,
+       47777,
+       48998,
+       50220
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       48186,
+       49449,
+       50713,
+       51978
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       48788,
+       50067,
+       51347,
+       52628
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       50252,
+       51569,
+       52887,
+       54207
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       50503,
+       51827,
+       53151,
+       54478
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       51513,
+       52864,
+       54214,
+       55568
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       51642,
+       52996,
+       54350,
+       55707
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "CR-04": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       50821,
+       52171,
+       53518,
+       54857
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       51583,
+       52954,
+       54321,
+       55680
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       53388,
+       54807,
+       56222,
+       57629
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       54055,
+       55492,
+       56925,
+       58349
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       55677,
+       57157,
+       58633,
+       60099
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       55955,
+       57443,
+       58926,
+       60399
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       57074,
+       58592,
+       60105,
+       61607
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       57217,
+       58738,
+       60255,
+       61761
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "CR-05": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       55543,
+       57067,
+       58608,
+       60130
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       56376,
+       57923,
+       59487,
+       61032
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       58349,
+       59950,
+       61569,
+       63168
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       59078,
+       60699,
+       62339,
+       63958
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       60850,
+       62520,
+       64209,
+       65877
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       61154,
+       62833,
+       64530,
+       66206
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       62377,
+       64090,
+       65821,
+       67530
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       62533,
+       64250,
+       65986,
+       67699
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "CR-06": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       63220,
+       64882,
+       66529,
+       68194
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       64168,
+       65855,
+       67527,
+       69217
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       66414,
+       68160,
+       69890,
+       71640
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       67244,
+       69012,
+       70764,
+       72536
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       69261,
+       71082,
+       72887,
+       74712
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       69607,
+       71437,
+       73251,
+       75086
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       70999,
+       72866,
+       74716,
+       76588
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       71176,
+       73048,
+       74903,
+       76779
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ],
+    "CR-07": [
+     {
+      "date": "2020-06-21",
+      "code": "$",
+      "label": "Published rate",
+      "amounts": [
+       70125,
+       72066,
+       74008,
+       75970
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2021-06-21",
+      "code": "A",
+      "label": "Published rate",
+      "amounts": [
+       71177,
+       73147,
+       75118,
+       77110
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "B",
+      "label": "Published rate",
+      "amounts": [
+       73668,
+       75707,
+       77747,
+       79809
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2022-06-21",
+      "code": "X",
+      "label": "Wage Adjustment",
+      "amounts": [
+       74589,
+       76653,
+       78719,
+       80807
+      ],
+      "label_fr": "Rajustement salarial"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "C",
+      "label": "Published rate",
+      "amounts": [
+       76827,
+       78953,
+       81081,
+       83231
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2023-06-21",
+      "code": "Y",
+      "label": "Pay Line Adjustment",
+      "amounts": [
+       77211,
+       79348,
+       81486,
+       83647
+      ],
+      "label_fr": "Rajustement aux lignes salariales"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "D",
+      "label": "Published rate",
+      "amounts": [
+       78755,
+       80935,
+       83116,
+       85320
+      ],
+      "label_fr": "Taux publié"
+     },
+     {
+      "date": "2024-06-21",
+      "code": "Z",
+      "label": "Wage Adjustment",
+      "amounts": [
+       78952,
+       81137,
+       83324,
+       85533
+      ],
+      "label_fr": "Rajustement salarial"
+     }
+    ]
+   }
+  }
+ ]
 }

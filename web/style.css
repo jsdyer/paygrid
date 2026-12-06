@@ -5,3 +5,16 @@
 .step-list span{text-decoration:underline;text-underline-offset:.2em}
 .step-list strong{font-size:1.22rem;font-variant-numeric:tabular-nums}
 .step-list a:hover,.step-list a:focus-visible{background:#e5f4ea}
+.launch,.level-set,.band>div,.axis{display:flex;align-items:center;gap:.55rem 1rem;flex-wrap:wrap}
+.launch{margin:1.25rem 0 0}.level-set{width:100%;margin:.75rem 0}.level-set strong{width:100%}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.reference.pair{background:#eaf2e6}#figures>div{display:grid;margin-top:.75rem}#figures strong{font-size:2rem}
+.band>div,.axis{justify-content:space-between}.band{padding:.75rem 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.band>div:first-child a{font-weight:750}.band>div:last-child a{font-size:.86rem}
+.axis{background:#fffef9;padding:.45rem 0;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}
+.track{position:relative;height:5px;background:#e1e6de;margin:1rem 6px}
+.track i,.track b{position:absolute;background:var(--forest);height:100%}
+.track b{border-radius:50%;width:11px;height:11px;transform:translateX(-50%)}
+.track b.hit{width:15px;height:15px;background:#ffcb52;border:2px solid #573a05;z-index:1}
+.axis{z-index:2}summary{cursor:pointer;font-weight:650}#pair{scroll-margin-top:6rem}
+@media(max-width:600px){.controls{grid-template-columns:minmax(0,1fr)}.workbench form{display:block}.workbench form label{margin-top:.55rem}.workbench form button{margin-top:.4rem}}

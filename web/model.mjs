@@ -18,3 +18,16 @@ export function compareRates(data, selection) {
   return {level,step:steps,from,to,first:rate(start),second:rate(end),firstEffective:start.date,secondEffective:end.date,
     difference:rate(end)-rate(start),percent:(rate(end)-rate(start))*100/rate(start),rows};
 }
+
+// Select one final effective row per level. Exclude agreements outside their dates.
+export function ranges(groups,date,target=null) {
+  if (!validDate(date)) throw Error('Choose a valid date.');
+  if (target!==null && (!Number.isFinite(target)||target<0)) throw Error('Enter a non-negative salary target.');
+  return groups.flatMap(group => date>group.expiry ? [] :
+    Object.entries(group.levels).flatMap(([level,history])=>{
+      const row=history.filter(r=>r.date<=date).at(-1);
+      if (!row) return [];
+      const first=target===null ? -1 : row.amounts.findIndex(x=>x>=target);
+      return [{level, family:group.family, effective:row.date, amounts:row.amounts, first}];
+    }));
+}

@@ -18,7 +18,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
-    if not isinstance(tool, dict) or set(tool) != required:
+    if not isinstance(tool, dict) or set(tool) - {"use_cases"} != required:
         raise ValueError("tool.json has missing or unknown fields")
     for key in required - {"tags", "data_info"}:
         if not isinstance(tool[key], str) or not tool[key].strip():
@@ -40,6 +40,9 @@ def metadata(root=ROOT):
     source = urlsplit(tool["source"])
     if source.scheme != "https" or not source.hostname or source.username is not None or any(c.isspace() for c in tool["source"]) or "\\" in tool["source"]:
         raise ValueError("source must be an HTTPS URL without credentials or whitespace")
+    for case in tool.get("use_cases", []):
+        if not re.fullmatch(r"[a-z0-9-]+/",case["path"]) or not case["title"].strip():
+            raise ValueError("Invalid level or comparison link")
     return tool
 
 
@@ -113,6 +116,9 @@ def build(root=ROOT):
             raise ValueError("Add the common-use-links marker to the main page")
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
         display_page(stage, tool, page, render_page)
+        for case in tool.get("use_cases", []):
+            if not (stage/case["path"]/"index.html").is_file():
+                raise ValueError("Missing linked comparison "+case["path"])
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():
