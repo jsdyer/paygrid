@@ -45,15 +45,25 @@ def display_page(stage, tool, template, render_page):
     urls = ['https://coolcode.ca'+tool['url']]
     for grade, rows in record['levels'].items():
         steps = len(rows[0]['amounts'])
-        title = grade+' federal pay rates and salary steps'
-        description = f'Read the Treasury Board {grade} annual salary schedule with all {steps} steps, effective dates and ordered adjustments, then compare two dates in Pay Grid.'
+        final = rows[-1]
+        title = f"{grade} federal salary by step | Canada, {final['date'][:4]} rates"
+        description = (f"Treasury Board lists {money(final['amounts'][0])} to {money(final['amounts'][-1])} CAD "
+                       f"per year across {steps} {grade} steps effective {final['date']}. "
+                       f"See each salary and earlier adjustments in the agreement expiring {record['expiry']}.")
         head = ''.join(f'<th scope="col" class="money">Step {i}</th>' for i in range(1,steps+1))
         body = ''.join('<tr><th scope="row">'+r['date']+' · '+h(r['code'])+'</th><td>'+h(r['label'])+'</td>'+''.join('<td class="money">'+money(a)+'</td>' for a in r['amounts'])+'</tr>' for r in rows)
-        final = rows[-1]
+        links = ''.join(
+            f'<li><a href="../?level={grade}&amp;step={i}&amp;from={defaults["from"]}&amp;to={final["date"]}">'
+            f'<span>Step {i}</span><strong>{money(value)}</strong></a></li>'
+            for i, value in enumerate(final['amounts'], 1))
         detail = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · Pay Grid</title><meta name="description" content="{{{{DESCRIPTION}}}}"><link rel="stylesheet" href="../style.css">{{{{VISIT_COUNTER}}}}</head>
 <body data-tool-id="{{{{TOOL_ID}}}}"><header><div><a class="wordmark" href="../">{{{{TITLE}}}}</a></div><a href="https://coolcode.ca/">CoolCode</a></header><main>
 <section class="hero"><p class="eyebrow">Core public administration · Canada</p><h1>{grade} annual pay rates</h1><p class="intro">{description}</p>{{{{COMMITMENTS}}}}</section>
-<section class="guide-panel"><h2>{grade} salary schedule</h2><p>This agreement’s last listed adjustment took effect {final['date']}. Its {steps} annual steps range from {money(final['amounts'][0])} to {money(final['amounts'][-1])} CAD. The agreement lists an expiry of {record['expiry']}.</p>
+<section class="guide-panel"><h2>{grade} annual salaries by step</h2>
+<p>These are the final rates in this agreement. For dates after {record['expiry']}, check the <a href="{h(record['sources']['en']['url'])}">Treasury Board pay table</a> for a later agreement.</p>
+<p>Choose your step to compare the same step across dates. You can change both dates in Pay Grid.</p>
+<ul class="step-list" aria-label="Annual CAD effective {final['date']}">{links}</ul>
+<h2>{grade} salary schedule</h2>
 <a class="primary" href="../?level={grade}&amp;step=1&amp;from={defaults['from']}&amp;to={defaults['to']}">Compare two dates for {grade}</a>
 <p>Read down one step column. When two rows share a date, the last applicable row gives the adjusted rate.</p>
 <div class="scroll" tabindex="0" aria-label="Scrollable {grade} annual rates table"><table class="guide-table"><thead><tr><th scope="col">Effective date · code</th><th scope="col">Adjustment</th>{head}</tr></thead><tbody>{body}</tbody></table></div></section>

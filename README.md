@@ -23,3 +23,5 @@ Run `python3 scripts/collect.py` to compare the English and French tables and wr
 Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v` and `python3 scripts/build.py`. Install `tests/browser-requirements.txt` and Chromium, then run `python3 tests/browser_smoke.py` to check mobile and desktop, date boundaries, the ninth step, same-day order, persisted links and export provenance. The build is offline. Successful main-branch builds deploy Pages with the working comparison, five reference pages, canonical URLs and sitemap. Native maintainer commits use `911357+jsdyer@users.noreply.github.com` for author and committer. The hub owns catalogue registration and independent freshness monitoring.
 
 The browser computes selections locally without persistent storage. The share URL contains the selected level, step and dates. The standard CoolCode counter records tool opens. None of the visitor’s inputs are sent to Treasury Board.
+
+Each level page lists the final annual rates as step links above the historical table. A link opens the same step in the date comparison. The effective date and agreement expiry bound what the saved rates can answer.

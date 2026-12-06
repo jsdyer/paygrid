@@ -58,6 +58,17 @@ def smoke():
                 page.screenshot(path=str(out/'mobile.png'),full_page=True)
                 page.get_by_role('link',name='IT-05',exact=True).click()
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.set_viewport_size({'width':320,'height':840})
+                page.goto(root+'it-04/')
+                data=json.loads((ROOT/'web/data/rates.json').read_text())
+                last=data['levels']['IT-04'][-1]
+                steps=page.locator('.step-list a')
+                assert steps.count()==len(last['amounts'])
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                steps.last.click()
+                assert page.locator('#level').input_value()=='IT-04'
+                assert page.locator('#step').input_value()==str(len(last['amounts']))
+                assert page.locator('#to-amount').inner_text()==f"${last['amounts'][-1]:,}"
                 assert not errors,errors
                 browser.close()
         finally:server.shutdown()
