@@ -1,0 +1,113 @@
+/* Pay schedules on warm stock, with a guilloche motif and a detachable rate slip. */
+:root{--forest:#842341;--muted:#635251;--paper:#fffdf8;--line:#dfd1bf;--ink:#33252d;background:#f9f6ef;color:var(--ink)}
+header,main,footer{max-width:1250px}
+header{padding-block:.86rem;border:0;font-size:.87rem}
+.press-title{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(110deg,#fbece4,#f9d9cc);
+ padding:clamp(1.25rem,2.5vw,2.1rem);border-block:1px solid #a23e54;
+ outline:1px solid #b7636659;outline-offset:-6px;
+}
+.engraving{color:#98304c;position:absolute;inset:0 0 0 auto;width:46%;height:100%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 36%)}
+.press-title>div{width:62%}
+.press-title p:last-child{font-size:1rem;margin:0;line-height:1.45;max-width:45ch}
+.press-title h1{color:#651834;font:600 clamp(2.2rem,5.3vw,4.3rem)/1 Georgia,serif;letter-spacing:-.052em;margin:.36rem 0 .63rem}
+.eyebrow,.scope{font:700 .78rem/1.4 ui-monospace,monospace;letter-spacing:.075em}
+.routes{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.45rem;padding:.38rem 0;border-bottom:1px solid #d3bfae}
+.routes a{display:block;padding:.45rem 0;text-underline-offset:4px;font-weight:600;font-size:.89rem}
+.routes [aria-current]{text-decoration:none;font-weight:750;color:var(--ink)}
+.routes a:last-child{margin-left:auto}
+.coverage-note{margin:.8rem 0 .9rem;color:var(--muted);font-size:.89rem}
+.workbench{grid-template-columns:minmax(300px,.76fr) minmax(0,1.65fr);gap:clamp(.85rem,1.8vw,1.5rem)}
+.workbench #pay-form,.reference,#sources{border-radius:4px;border-color:#dbcebd}
+.workbench #pay-form{background:#fffefb;border-top:3px solid #8b1f3d}
+h2{font: bold 1.6rem/1.14 Georgia,serif;letter-spacing:-.03em}
+input,select{border-color:#b4a69b;border-radius:3px;min-height:44px}
+#pay-form button{padding:.75rem;border-radius:3px}
+#pay-form button:hover,.step-strip button:hover{background:#551731;color:#fff}
+#pay-form,#comparison{scroll-margin-block:1rem}
+#comparison{background:#fff8ed;border:1px solid #d1bead;border-radius:5px}
+#comparison:focus-visible{outline:2px solid var(--forest);outline-offset:4px}
+.rates{
+ background:repeating-linear-gradient(0deg,transparent 0 19px,#a9672f0a 19px 20px),
+            repeating-linear-gradient(90deg,transparent 0 19px,#a9672f0a 19px 20px);
+ border-top:3px solid #9c6228;
+}
+.rates h2{font-size:1.6rem}
+.amounts{border-block:1px solid #d1bead;gap:.75rem}
+.amounts>div+div{padding-left:1.15rem;border-left:1px solid #d1bead}
+.amounts .scope{font-size:.88rem;color:#64544a;letter-spacing:.01em}
+.amount{font-weight:720;font-size:clamp(1.68rem,3.45vw,2.8rem);line-height:1.3;letter-spacing:-.048em}
+#to-amount{color:#822340}
+.delta{margin-top:1rem;font-size:1.03rem;color:#68213c}
+.step-strip{margin-top:1.1rem}
+.step-strip h3{font-size:.89rem;margin:.45rem 0 .55rem}
+.step-strip>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));gap:.38rem}
+.step-strip button{
+ display:grid;justify-items:start;align-content:center;padding:.42rem .52rem;
+ border:1px solid #b69780;border-radius:3px;line-height:1.45;min-width:0;
+ color:var(--ink);background:var(--paper);font-size:.89rem;letter-spacing:-.025em;overflow-wrap:anywhere;
+}
+.step-strip button span{font-size:.75rem;letter-spacing:.02em}
+.step-strip button[aria-pressed=true]{background:#81203e;border-color:#81203e;color:#fff}
+.step-strip button[aria-pressed=true] span:after{content:" ✓"}
+.ledger{border-top:1px dashed #bc997d;position:relative}
+.ledger:before,.ledger:after{content:"";display:block;position:absolute;top:-.5rem;width:1rem;height:1rem;background:#f9f6ef;border-radius:100%;border:1px solid #d1bead}
+.ledger:before{left:-.55rem}
+.ledger:after{right:-.55rem}
+.sample-uses{display:grid;grid-template-columns:1fr minmax(0,1fr);align-items:center;gap:1rem;margin:1.1rem 0}
+.sample-uses p{margin:0}
+.examples{font-size:.93rem;line-height:1.9}
+.reference nav a{background:white}
+.reference nav a:hover{background:#f9e1da}
+@media(max-width:960px){
+ .routes a:last-child{margin-left:0}
+ .engraving{width:43%;mask-image:linear-gradient(to right,transparent,#000 28%)}
+ .press-title>div{width:63%}
+ .amount{font-size:clamp(1.6rem,3.35vw,2.2rem)}
+}
+@media(max-width:780px){
+ .workbench,.sample-uses{grid-template-columns:minmax(0,1fr)}
+ .workbench #pay-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.65rem}
+ .press-title>div{width:71%}
+ .engraving{width:38%;height:92%;top:4%;right:2%;overflow:visible}
+ .press-title h1{font-size:clamp(2.08rem,6vw,2.9rem)}
+ .routes{gap:0 1rem}
+}
+@media(max-width:600px){
+ .press-title{padding:1.1rem 1rem 1rem}
+ .press-title>div{width:auto}
+ .press-title h1{font-size:clamp(1.8rem,7.6vw,2.8rem);max-width:76%;line-height:1.06}
+ .press-title .eyebrow{font-size:.68rem;max-width:68%}
+ .press-title p:last-child{font-size:.9rem;max-width:none}
+ .engraving{width:24%;height:clamp(3.9rem,17vw,5rem);top:8%;right:2%;mask-image:none}
+ .routes{display:grid;grid-template-columns:1fr 1.45fr;column-gap:.7rem}
+ .routes a{padding:.37rem 0;font-size:.82rem;line-height:1.35}
+ .coverage-note{font-size:.82rem}
+ .workbench #pay-form{display:block}
+ .workbench form label{margin-top:.65rem}
+ .workbench form button{margin:0}
+ .step-strip>div{grid-template-columns:repeat(auto-fit,minmax(5.55rem,1fr))}
+ .step-strip button{padding:.33rem;font-size:.84rem}
+ .amounts>div+div{padding-left:.62rem}
+ .amounts .scope{font-size:.8rem}
+ .amount{font-size:clamp(1.23rem,6vw,2rem)}
+ .amounts .small{font-size:.77rem}
+ #change{font-size:.92rem}
+}
+@media(max-width:420px){
+ .press-title h1{max-width:69%}
+ .engraving{height:4.8rem;top:12%;width:27%}
+ .amounts{gap:.3rem}
+ .amounts>div+div{padding-left:.38rem}
+}
+.seal-small{display:none}
+@media(min-width:601px){
+ .step-strip>div:has(button:nth-child(7)):not(:has(button:nth-child(9))){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .engraving{width:0;height:0}
+ .seal-small{display:block;position:absolute;top:9%;right:4.3%;width:21%;max-width:5rem;color:#98304c}
+ .press-title h1{max-width:75%}
+ .step-strip>div:has(button:nth-child(7)):not(:has(button:nth-child(9))){grid-template-columns:repeat(2,minmax(0,1fr))}
+}

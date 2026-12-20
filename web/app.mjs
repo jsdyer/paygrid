@@ -30,6 +30,40 @@ function selectionUrl() {
   for (const key of ['level','step','from','to']) url.searchParams.set(key,$(key).value);
   return url;
 }
+// Mirror the native pay step selector with a strip of rates on the second date.
+// The same comparison function resolves rows with multiple adjustments on a day.
+const strip = document.createElement('section');
+strip.className='step-strip';
+const stripLabel = document.createElement('h3');
+stripLabel.id='step-label';
+const choices = document.createElement('div');
+choices.setAttribute('role','group');
+choices.setAttribute('aria-labelledby',stripLabel.id);
+strip.append(stripLabel,choices);
+$('change').after(strip);
+function displaySteps(pick) {
+  stripLabel.textContent='Choose a step · '+current.level+' on '+current.to;
+  const focus = choices.contains(document.activeElement);
+  const buttons=Array.from($('step').options, opt=>{
+    const step=opt.value;
+    const button=document.createElement('button');
+    const caption=document.createElement('span');
+    caption.textContent='Step '+step;
+    const amount=document.createElement('strong');
+    amount.textContent=money(compareRates(data,{...pick,step}).second);
+    button.append(caption,amount);
+    button.type='button';
+    button.setAttribute('aria-pressed',String(step===pick.step));
+    button.addEventListener('click',()=>{
+      $('step').value=step;
+      render(true);
+    });
+    return button;
+  });
+  choices.replaceChildren(...buttons);
+  if(focus) choices.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+}
+
 function render(updateUrl) {
   try {
     const pick = Object.fromEntries(['level','step','from','to'].map(k=>[k,$(k).value]));
@@ -57,6 +91,7 @@ function render(updateUrl) {
       return tr;
     });
     $('rows').replaceChildren(...rows);
+    displaySteps(pick);
     $('action-status').textContent = '';
     $('copy').disabled = $('download').disabled = false;
     if (updateUrl) history.replaceState(null,'',selectionUrl());
@@ -75,7 +110,14 @@ $('level').onchange = () => {
   render(true);
 };
 for (const key of ['step','from','to']) $(key).onchange = () => render(true);
-$('pay-form').onsubmit = event => { event.preventDefault(); render(true); };
+$('pay-form').onsubmit = event => {
+  event.preventDefault();
+  render(true);
+  if (current && matchMedia('(max-width:780px)').matches) {
+    $('comparison').focus({preventScroll:true});
+    $('comparison').scrollIntoView({block:'start'});
+  }
+};
 $('copy').onclick = async () => {
   if (!current) return;
   const url=selectionUrl();

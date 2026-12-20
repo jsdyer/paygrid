@@ -29,6 +29,15 @@ def smoke():
                 assert page.locator('#from-amount').inner_text()=='$83,961'
                 assert page.locator('#to-amount').inner_text()=='$85,854'
                 assert page.locator('#rows tr').count()==4
+                steps = page.locator('.step-strip button')
+                assert steps.count() == page.locator('#step option').count()
+                last = steps.last.locator('strong').inner_text()
+                steps.last.click()
+                assert page.locator('#step').input_value()==str(steps.count())
+                assert page.locator('#to-amount').inner_text()==last
+                assert steps.last.get_attribute('aria-pressed')=='true'
+                steps.first.click()
+                assert page.locator('#to-amount').inner_text()=='$85,854'
                 page.locator('#level').select_option('IT-05')
                 page.locator('#step').select_option('9')
                 page.locator('#from').fill('2021-12-22')
