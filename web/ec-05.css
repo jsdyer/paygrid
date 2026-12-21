@@ -1,0 +1,43 @@
+/* Only the EC-05 guide loads this stylesheet. */
+.ec-hero{padding:clamp(1.4rem,3.4vw,2.6rem) 0 .3rem}
+.ec-hero h1{font-size:clamp(2rem,5.3vw,3.65rem);line-height:1.08;letter-spacing:-.05em;text-wrap:balance}
+.ec-range{display:flex;gap:.2rem .8rem;align-items:baseline;flex-wrap:wrap;margin:.6rem 0 .35rem;color:var(--forest)}
+.ec-range strong{font-size:clamp(1.45rem,4vw,2.2rem);letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.2}
+.ec-range span{font-size:.94rem;font-weight:650}
+.ec-hero .intro{font-size:1rem;max-width:none;margin:.45rem 0}
+.ec-sheet h2{margin-bottom:.3rem}
+.ec-sheet h2:not(:first-child){padding-top:1.4rem;border-top:1px solid var(--line);margin-top:1.4rem}
+.ec-sheet h2+p{margin:.2rem 0 .9rem;color:var(--muted)}
+.ec-steps{font-variant-numeric:tabular-nums}
+.ec-steps :is(th,td){text-align:right;padding:.7rem .85rem;vertical-align:middle}
+.ec-steps th:first-child{text-align:left;white-space:nowrap}
+.ec-steps thead{background:var(--forest);color:white}
+.ec-steps tbody tr:nth-child(even){background:#f1f5ef}
+.ec-steps tbody tr:is(:focus-within,:hover){background:#e3efe7}
+.ec-steps a{display:inline-block;padding:.2em 0}
+.ec-steps td,.ec-steps a{font-size:1rem}
+.ec-steps .annual{font-weight:750;font-size:1.08rem}
+.ec-steps .increase{color:var(--forest);font-weight:600}
+.ec-steps .period span{display:none}
+.ec-sheet details{margin-top:1rem;font-size:.91rem}
+.ec-sheet summary{color:var(--forest)}
+.ec-pairs{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;padding:0;margin:0}
+.ec-pairs li{background:#eef4ed;padding:1rem;border-left:3px solid var(--forest)}
+.ec-pairs a{font-weight:700}
+.ec-pairs p{margin:.4rem 0 0}
+@media(max-width:760px){
+  .ec-steps,.ec-steps tbody{display:block}
+  .ec-steps thead{display:block}
+  .ec-steps thead tr{display:grid;grid-template-columns:repeat(3,1fr);padding:.5rem .35rem}
+  .ec-steps thead th{grid-column:span 1;font-size:.8rem}
+  .ec-steps thead th:nth-child(2){text-align:center}
+  .ec-steps thead span,.ec-steps thead th:nth-child(n+4){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  .ec-steps tbody tr{display:grid;grid-template-columns:repeat(6,1fr);align-items:baseline;gap:.2rem .1rem;border-top:1px solid var(--line);padding:.55rem .35rem}
+  .ec-steps :is(th,td){grid-column:span 2;border:0;padding:0;white-space:nowrap;font-size:.92rem}
+  .ec-steps .annual{text-align:center;font-size:1rem}
+  .ec-steps .increase{font-size:.84rem}
+  .ec-steps .period{grid-column:span 3;font-size:.83rem;text-align:left}
+  .ec-steps .period:last-child{text-align:right}
+  .ec-steps .period span{display:block;font-size:.73rem;color:var(--muted)}
+  .ec-sheet{padding:.9rem}
+}

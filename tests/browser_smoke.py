@@ -125,6 +125,32 @@ def smoke():
                 page.locator('#nearest li').first.locator('a').last.click()
                 assert page.locator('#b').input_value()=='NU-HOS-02'
                 assert page.locator('#sb').input_value()=='4'
+                # Check the exact destination amounts and dates from the EC-05 guide.
+                for width in [320, 1280]:
+                    page.set_viewport_size({'width':width, 'height':880})
+                    page.goto(root+'ec-05/')
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    headers = page.locator('.ec-steps thead th:nth-child(-n+3)')
+                    tops = headers.evaluate_all('(items) => items.map(h => h.getBoundingClientRect().top)')
+                    assert len(tops) == 3 and max(tops) - min(tops) < 1, tops
+                    assert page.locator('.ec-steps tbody tr').count() == 5
+                    assert page.locator('.ec-steps .annual').last.inner_text() == '$115,404'
+                    page.locator('.ec-sheet summary').click()
+                    assert '26.088' in page.locator('.ec-sheet details').inner_text()
+                    page.locator('.ec-steps a').last.click()
+                    assert page.locator('#level').input_value() == 'EC-05'
+                    assert page.locator('#step').input_value() == '5'
+                    assert page.locator('#to-amount').inner_text() == '$115,404'
+                    for i, group, other, gap in [(0, 'EC-04', 'EC-05', '$3,214 higher'),
+                                                 (1, 'EC-05', 'EC-06', '$2,126 lower')]:
+                        page.goto(root+'ec-05/')
+                        page.locator('.ec-pairs a').nth(i).click()
+                        assert page.locator('#day').input_value() == '2025-06-22'
+                        assert page.locator('#a').input_value() == group
+                        assert page.locator('#b').input_value() == other
+                        assert page.locator('#sa').input_value() == '5'
+                        assert page.locator('#sb').input_value() == '1'
+                        assert gap in page.locator('#gap').inner_text()
                 assert not errors,errors
                 browser.close()
         finally:server.shutdown()

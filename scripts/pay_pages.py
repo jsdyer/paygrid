@@ -2,6 +2,8 @@ from html import escape as h
 import json
 import re
 
+from ec_salary import salary_intro
+
 
 def money(amount):
     return f'${amount:,}'
@@ -95,18 +97,27 @@ def write_levels(stage,tool,render_page,record,nav,urls):
             alias=grade.replace('NU-HOS-','NU-CHN-')
             note=(f'<p><strong>{alias} shares this table.</strong> Treasury Board lists the hospital and community health nursing rates together. '
                   'Nurse practitioners should check the separate NU-PRA grid and transfer provisions in the agreement.</p>')
-        detail = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · Pay Grid</title><meta name="description" content="{{{{DESCRIPTION}}}}"><link rel="stylesheet" href="../style.css">{{{{VISIT_COUNTER}}}}</head>
-<body data-tool-id="{{{{TOOL_ID}}}}"><header><div><a class="wordmark" href="../">{{{{TITLE}}}}</a></div><a href="https://coolcode.ca/">CoolCode</a></header><main>
-<section class="hero"><p class="eyebrow">{h(record["family"])} · Canada</p><h1>{grade} annual pay rates</h1><p class="intro">{description}</p>{{{{COMMITMENTS}}}}</section>
+        compare_url = f'../ranges/?a={grade}'
+        extra_css = ''
+        if grade == 'EC-05':
+            title, description, intro = salary_intro(record, money)
+            if 'EC-06' in record['levels']:
+                compare_url += f"&amp;b=EC-06&amp;date={final['date']}#pair"
+            extra_css = '<link rel="stylesheet" href="../ec-05.css">'
+        else:
+            intro = f"""<section class="hero"><p class="eyebrow">{h(record["family"])} · Canada</p><h1>{grade} annual pay rates</h1><p class="intro">{description}</p>{{{{COMMITMENTS}}}}</section>
 <section class="guide-panel"><h2>{grade} annual salaries by step</h2>{note}
 <p>These are the final rates in this agreement. For dates after {record['expiry']}, check the <a href="{h(record['sources']['en']['url'])}">Treasury Board pay table</a> for a later agreement.</p>
 <p>Choose your step to compare the same step across dates. You can change both dates in Pay Grid.</p>
-<ul class="step-list" aria-label="Annual CAD effective {final['date']}">{links}</ul>
+<ul class="step-list" aria-label="Annual CAD effective {final['date']}">{links}</ul>"""
+        detail = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · Pay Grid</title><meta name="description" content="{{{{DESCRIPTION}}}}"><link rel="stylesheet" href="../style.css">{extra_css}{{{{VISIT_COUNTER}}}}</head>
+<body data-tool-id="{{{{TOOL_ID}}}}"><header><div><a class="wordmark" href="../">{{{{TITLE}}}}</a></div><a href="https://coolcode.ca/">CoolCode</a></header><main>
+{intro}
 <h2>{grade} salary schedule</h2>
 <a class="primary" href="../?level={grade}&amp;step=1&amp;from={defaults['from']}&amp;to={defaults['to']}">Compare two dates for {grade}</a>
 <p>Read down one step column. When two rows share a date, the last applicable row gives the adjusted rate.</p>
 <div class="scroll" tabindex="0" aria-label="Scrollable {grade} annual rates table"><table class="guide-table"><thead><tr><th scope="col">Effective date · code</th><th scope="col">Adjustment</th>{head}</tr></thead><tbody>{body}</tbody></table></div></section>
-<section class="reference"><h2>Other salary levels</h2><a href="../ranges/?a={grade}">Compare {grade} with another level</a>{job_filter('../')}<nav>{nav('../')}</nav></section><section id="sources"><h2>Source and dates</h2><p>English and French annual tables checked {checked} (UTC). These are annual salary rates for this classification and agreement. An individual’s actual pay depends on their employer, level and step.</p>
+<section class="reference"><h2>Other salary levels</h2><a href="{compare_url}">Compare {grade} with another level</a>{job_filter('../')}<nav>{nav('../')}</nav></section><section id="sources"><h2>Source and dates</h2><p>English and French annual tables checked {checked} (UTC). These are annual salary rates for this classification and agreement. An individual’s actual pay depends on their employer, level and step.</p>
 <p><a href="{h(record['sources']['en']['url'])}">Treasury Board pay table (English)</a> · <a lang="fr" href="{h(record['sources']['fr']['url'])}">Taux de rémunération (français)</a></p></section></main><footer><a href="{{{{SOURCE_URL}}}}">Source code</a>{{{{ISSUE_LINK}}}}</footer></body></html>"""
         folder=stage/grade.lower()
         folder.mkdir()
