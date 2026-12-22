@@ -6,6 +6,14 @@
 Try $100,000 on June 20, 2025. One nursing step comes within $34. Compare nearby steps on either side of your target with the chart of levels that reach it. Search by a job word such as customs or by a code such as FB-03. Each level links to its complete schedule and the English and French tables.
 <!-- /coolcode:guide -->
 
+## Find and compare a salary
+
+Type a job or code into the finder and select a result using the keyboard or pointer. A new search result opens step 1 and that group’s example dates. The finder shows the final annual range and effective date for each level in the saved agreement. The search itself stays local. **Last change** picks the last two distinct effective dates, **First to last** selects both ends of the rate history and **One day** uses the second date twice.
+
+[Compare EC-05 step 1 by pay period](https://coolcode.ca/paygrid/?level=EC-05&step=1&from=2024-06-22&to=2025-06-22&period=biweekly#comparison). Choose annual salary, average month or estimated gross biweekly pay. The selected unit follows a comparison link. Rate history and the JSON export always give the underlying annual figures. Changes are calculated before rounding. The step buttons use the second date and show the distance to the next and highest published steps.
+
+[Compare two jobs on one date](https://coolcode.ca/paygrid/ranges/?a=EC-05&sa=5&b=EC-06&sb=1&date=2025-06-22#pair). Swap both levels and steps together. The two bars start at zero with the higher rate filling its bar. Changing a date can put a level outside the agreement. Check the replacement level if a message appears. Both comparisons can export a two-row CSV containing the dates, annual rates, derived estimates, agreement end dates and links to the corresponding Treasury Board tables.
+
 ## Reading the results
 
 The saved schedules cover 90 levels in 17 groups from eight Treasury Board agreements. Open a level for direct bilingual links to its pay appendix. [June 20, 2025](https://coolcode.ca/paygrid/ranges/?date=2025-06-20&target=100000#near) is the last day covered by all eight. Later dates drop expired agreements. The last saved expiry is September 30, 2026. Verify any subsequent terms with the publisher.
@@ -28,7 +36,7 @@ The [EC-05 guide](https://coolcode.ca/paygrid/ec-05/) shows annual base salaries
 
 Keep the original IT edition at the root of `config/it.json`. Add a family under `also` with its name, agreement title, exact agreement code string, expiry, English and French URLs, common appendix anchor, complete list of supported levels, explicit exclusions and default level, step and dates. Review the annual captions and row formats in both languages. Extend the parser and fixtures for unfamiliar tables. Preserve previous editions separately before changing a covered agreement period.
 
-Edit the occupation synonyms in `web/model.mjs` and examples in `web/index.html` when adding groups. The parser accepts bilingual date order, shared hospital and community nursing captions and the CX annual unit above its tables. It omits the nursing transfer footnotes only. Do not infer dates for signing-dependent rates or substitute a range endpoint for a step.
+Edit the occupation synonyms in `web/model.mjs` and examples in `web/index.html` when adding groups. The finder and annual tables derive all options from the rates file. Keep `web/salary.mjs` and `scripts/ec_salary.py` aligned with the cited federal conversion rule. The display, text and label fonts are Fraunces, DM Sans and IBM Plex Mono, served locally under their accompanying OFL terms in `web/fonts/`. The parser accepts bilingual date order, shared hospital and community nursing captions and the CX annual unit above its tables. It omits the nursing transfer footnotes only. Do not infer dates for signing-dependent rates or substitute a range endpoint for a step.
 
 Run `python3 scripts/collect.py` to refresh. The collector downloads each document once. It checks agreement identity, expiry, level coverage, step headings, amounts and the order of effective dates in both languages before replacing `web/data/rates.json`. Missing previous rows or changed step counts require review. The file retains IT at the root for existing readers. Each entry under `also` follows the same structure with dated rows, bilingual labels, whole-dollar salaries, source links and full-document SHA-256 hashes. All share the UTC check time. The [monthly workflow](.github/workflows/refresh.yml) runs on day 4 at 09:41 UTC and accepts manual dispatch. The schedule guard and independent hub watchdog monitor the collector.
 

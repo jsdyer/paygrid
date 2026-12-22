@@ -1,4 +1,6 @@
 import {ranges,nearby,matchesJob} from './model.mjs';
+import {comparisonCSV,formatPay} from './salary.mjs';
+import {copyLink,saveFile} from './share.mjs';
 const $=id=>document.getElementById(id);
 const root=JSON.parse($('rate-data').textContent), groups=[root,...root.also];
 const params=new URL(location.href).searchParams;
@@ -20,20 +22,30 @@ function select(id,options,preferred) {
   $(id).value=options.includes(preferred)?preferred:options[0];
   picks[id]=$(id).value;
 }
+let pair=[];
 function figure(id,rows) {
   select(id,rows.map(r=>r.level),picks[id]);
   const r=rows.find(r=>r.level===picks[id]);
   select('s'+id,r.amounts.map((_,i)=>String(i+1)),picks['s'+id]);
   const amount=r.amounts[Number(picks['s'+id])-1];
   const box=node('div','');
-  box.append(node('strong',money(amount)),link(r.level,r.family+' · '+r.level),node('small','Effective '+r.effective));
+  const step=Number(picks['s'+id]);
+  pair.push({level:r.level,step,date:day.value,effective:r.effective,annual:amount,group:groups.find(g=>Object.hasOwn(g.levels,r.level))});
+  const bar=node('span','');
+  bar.className='bar';
+  bar.setAttribute('aria-hidden','true');
+  bar.append(node('i',''));
+  box.append(node('b',r.level+' · Step '+step),node('strong',money(amount)),bar,
+    node('span',formatPay(amount,'monthly')+' / month'),
+    node('span',formatPay(amount,'biweekly')+' biweekly'),
+    link(r.level,r.family),node('small','Effective '+r.effective));
   $('figures').append(box);
   return amount;
 }
 function chooseSecond(row,step,label) {
   const choose=node('a',label);choose.href='#pair';
   choose.setAttribute('aria-label','Compare '+row.level+' step '+step+' as the second salary');
-  choose.onclick=()=>{picks.b=row.level;picks.sb=String(step);draw();$('b').focus();};
+  choose.onclick=()=>{$('pair-warning').hidden=true;picks.b=row.level;picks.sb=String(step);draw();$('b').focus();};
   return choose;
 }
 function closest(rows,goal) {
@@ -86,6 +98,9 @@ function chart(rows,goal) {
   }
 }
 function draw() {
+  $('manual').hidden=$('target-manual').hidden=true;
+  $('pair-status').textContent=$('target-status').textContent='';
+  $('target-link').disabled=true;
   $('to-near').hidden=$('jump').hidden=$('results').hidden=true;
   if(!day.validity.valid||!target.validity.valid){
     $('coverage').textContent='Choose a date from '+day.min+' to '+day.max+' and a non-negative target, or leave the target blank.';return;
@@ -96,9 +111,23 @@ function draw() {
   $('coverage').textContent=rows.length+' levels covered on '+day.value+'. '+(omitted.length?'Outside this date: '+omitted.join(', ')+'.':'All saved groups overlap here.');
   if(!rows.length)return;
   $('jump').hidden=$('results').hidden=false;
+  $('target-link').disabled=false;
+  $('pair-date').textContent='Annual CAD · '+day.value;
   $('figures').replaceChildren();
+  pair=[];
+  const missed=['a','b'].filter(id=>!rows.some(r=>r.level===picks[id])).map(id=>picks[id]);
+  // When opening from a level guide, offer a different default if available.
+  if(!params.has('b')&&picks.a===picks.b&&!$('a').options.length){
+    picks.b=rows.find(r=>r.level!==picks.a)?.level??picks.b;
+  }
   const first=figure('a',rows);
   const gap=figure('b',rows)-first;
+  const maximum=Math.max(...pair.map(r=>r.annual));
+  $('figures').querySelectorAll('.bar i').forEach((bar,i)=>bar.style.width=100*pair[i].annual/maximum+'%');
+  if(missed.length){
+    $('pair-warning').hidden=false;
+    $('pair-warning').textContent=missed.join(', ')+' unavailable on this date. Showing '+picks.a+' and '+picks.b+'. Choose another level or change the date.';
+  }
   $('gap').textContent=gap===0?'The two annual rates are equal.':'The second rate is '+money(Math.abs(gap))+(gap>0?' higher':' lower')+' per year ('+money(Math.abs(gap)/12)+' per month on average).';
   const filtered=rows.filter(r=>matchesJob(r.level,r.family,occupation.value));
   closest(filtered,goal);
@@ -108,11 +137,25 @@ function draw() {
   for(const [k,v] of Object.entries({...picks,date:day.value,target:target.value,q:occupation.value.trim()}))v?url.searchParams.set(k,v):url.searchParams.delete(k);
   history.replaceState(null,'',url);
 }
-for(const k of Object.keys(picks))$(k).onchange=()=>{picks[k]=$(k).value;draw();};
+for(const k of Object.keys(picks))$(k).onchange=()=>{picks[k]=$(k).value;$('pair-warning').hidden=true;draw();};
+$('swap').onclick=()=>{
+  [picks.a,picks.b]=[picks.b,picks.a];
+  [picks.sa,picks.sb]=[picks.sb,picks.sa];
+  $('pair-warning').hidden=true;
+  draw();
+};
+$('pair-csv').onclick=()=>saveFile(comparisonCSV(pair),picks.a+'-'+picks.b+'-'+day.value+'.csv');
+function share(anchor,label,field){
+  const url=new URL(location.href);
+  url.hash=anchor;
+  copyLink(url.href,$(label),$(field));
+}
+$('pair-copy').onclick=()=>share('pair','pair-status','manual');
+$('target-link').onclick=()=>share($('near').hidden?'bands':'near','target-status','target-manual');
 occupation.oninput=draw;
 $('reset').onclick=()=>{occupation.value='';draw();};
-day.onchange=draw;target.oninput=draw;
-$('common').onclick=()=>{day.value=common;draw();};
+day.onchange=()=>{$('pair-warning').hidden=true;draw();};target.oninput=draw;
+$('common').onclick=()=>{$('pair-warning').hidden=true;day.value=common;draw();};
 $('six').onclick=()=>{target.value='100000';draw();if(!$('near').hidden)$('near').scrollIntoView();};
 $('clear').onclick=()=>{target.value='';draw();};
 $('latest').open=false;$('interactive').hidden=false;draw();

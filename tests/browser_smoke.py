@@ -151,6 +151,43 @@ def smoke():
                         assert page.locator('#sa').input_value() == '5'
                         assert page.locator('#sb').input_value() == '1'
                         assert gap in page.locator('#gap').inner_text()
+                page.goto(root)
+                page.fill('#job','EC-05')
+                page.press('#job','Enter')
+                assert page.input_value('#level')=='EC-05'
+                page.click('[data-period="biweekly"]')
+                assert page.inner_text('#to-amount')=='$3,843.34'
+                page.reload()
+                assert page.inner_text('#to-amount')=='$3,843.34'
+                assert 'period=biweekly' in page.url
+                page.click('[data-period="monthly"]')
+                assert page.inner_text('#to-amount')=='$8,355.42'
+                page.click('#all')
+                assert page.input_value('#from')=='2021-06-22'
+                page.click('#one')
+                assert page.input_value('#from')==page.input_value('#to')
+                page.click('#recent')
+                assert page.input_value('#from')=='2024-06-22'
+                with page.expect_download() as download: page.click('#csv')
+                assert '"100265","8355.42","3843.34"' in download.value.path().read_text()
+                page.fill('#job','nursing')
+                page.press('#job','ArrowDown')
+                page.press('#job','Enter')
+                assert page.input_value('#level').startswith('NU-HOS-')
+                page.fill('#job','unlisted')
+                assert 'No saved level' in page.inner_text('#result-count')
+                page.press('#job','Escape')
+                assert page.is_hidden('#suggestions')
+                page.goto(root+'ranges/?a=EC-05&sa=5&b=EC-06&sb=1&date=2025-06-22#pair')
+                page.click('#swap')
+                assert page.input_value('#b')=='EC-05' and page.input_value('#sb')=='5'
+                assert '$2,126 higher' in page.inner_text('#gap')
+                page.click('#pair-copy')
+                page.locator('#pair-status').filter(has_text='link').wait_for()
+                with page.expect_download() as download: page.click('#pair-csv')
+                assert '"EC-05","5"' in download.value.path().read_text()
+                page.reload()
+                assert page.input_value('#a')=='EC-06'
                 assert not errors,errors
                 browser.close()
         finally:server.shutdown()

@@ -2,7 +2,7 @@ from html import escape as h
 import json
 import re
 
-from ec_salary import salary_intro
+from ec_salary import PAY_GUIDE, salary_intro
 
 
 def money(amount):
@@ -44,12 +44,19 @@ def display_page(stage, tool, template, render_page):
     def tr(row):
         return f'<tr><td>{row["date"]}</td><td class="source-code">{h(row["code"])}</td><td>{h(row["label"])}</td><td class="money">{money(row["amounts"][step-1])}</td></tr>'
     rows = ''.join(tr(r) for r in table if start['date']<=r['date']<=defaults['to'])
-    markup = f'''<div class="rates"><p class="eyebrow">Annual salary · CAD</p><h2 id="result-title">{level} · Step {step}</h2>
-<div class="amounts">{lines('from',start)}{lines('to',end)}</div><p class="delta" id="change">Change in annual rate: {sign}{money(abs(delta))} ({sign}{abs(delta)/start['amounts'][step-1]*100:.2f}%)</p></div>
-<div class="ledger"><p><a id="selected-guide" href="./{level.lower()}/">See all steps</a> · <a id="selected-range" href="./ranges/?a={level}">Compare another level</a></p><p class="small"><a id="selected-source" href="{h(record['sources']['en']['url'])}">{h(record['family'])} pay table · agreement expires {record['expiry']}</a></p><h3>Published rows behind this comparison</h3><p class="small">Rows sharing a date appear in Treasury Board order. The final row for each date is the rate used.</p>
-<div class="scroll"><table><thead><tr><th scope="col">Effective date</th><th scope="col">Code</th><th scope="col">Adjustment</th><th scope="col" class="money">Annual CAD</th></tr></thead><tbody id="rows">{rows}</tbody></table></div>
-<div class="actions"><button type="button" id="copy" disabled>Copy comparison link</button><button type="button" id="download" disabled>Download comparison</button></div><p id="action-status" role="status"></p></div>'''
-    values = {'scope':SCOPE, 'filter':job_filter('./'), 'level-options':''.join(opt(k,k,k==level) for k in record['levels']),
+    markup = f'''<div class="rates"><div class="result-head"><div><p class="eyebrow" id="basis">Annual salary · CAD</p><h2 id="result-title">{level} · Step {step}</h2></div>
+<a href="#pay-form" id="edit-position">Edit job &amp; dates ↓</a><div id="period" hidden role="group" aria-label="Pay period"><button type="button" data-period="annual" aria-pressed="true">Annual</button><button type="button" data-period="monthly" aria-pressed="false">Monthly</button><button type="button" data-period="biweekly" aria-pressed="false">Biweekly</button></div></div>
+<div class="amounts">{lines('from',start)}{lines('to',end)}</div><p class="delta" id="change">Change in annual rate {sign}{money(abs(delta))} ({sign}{abs(delta)/start['amounts'][step-1]*100:.2f}%)</p>
+<p class="small" id="formula" hidden><span></span> <a href="{PAY_GUIDE}">How federal pay works ↗</a></p>
+</div>
+<div class="ledger">
+<div class="actions"><button type="button" id="copy" disabled>Copy comparison link</button><button type="button" id="csv" disabled>Save CSV</button><a id="selected-range" href="./ranges/?a={level}#pair">Compare another job →</a></div>
+<p id="action-status" role="status"></p><input id="copy-link" aria-label="Comparison link" readonly hidden>
+<p class="small source-links"><a id="selected-guide" href="./{level.lower()}/">Full schedule</a> · <a id="selected-source" href="{h(record['sources']['en']['url'])}">{h(record['family'])} pay table</a> · <a id="selected-fr" lang="fr" href="{h(record['sources']['fr']['url'])}">Français</a></p></div>
+<section class="ledger history"><div class="heading"><h3>Annual rate history</h3><button type="button" id="download" disabled>Save JSON</button></div><p class="small">Rows sharing a date appear in Treasury Board order. The final row for each date is the rate used.</p>
+<div class="scroll" tabindex="0" aria-label="History in annual dollars"><table><thead><tr><th scope="col">Effective date</th><th scope="col">Code</th><th scope="col">Adjustment</th><th scope="col" class="money">Annual CAD</th></tr></thead><tbody id="rows">{rows}</tbody></table></div>
+</section>'''
+    values = {'scope':SCOPE, 'levels-count':str(sum(len(g['levels']) for g in groups)), 'filter':job_filter('./'), 'level-options':''.join(opt(k,k,k==level) for k in record['levels']),
               'step-options':''.join(opt(i,i,i==step) for i in range(1,len(table[0]['amounts'])+1)),
               'bounds':table[0]['date']+' to '+record['expiry'],'result':markup,
               'checked':checked+' (UTC)','guides':nav('./'),
@@ -111,7 +118,7 @@ def write_levels(stage,tool,render_page,record,nav,urls):
 <p>Choose your step to compare the same step across dates. You can change both dates in Pay Grid.</p>
 <ul class="step-list" aria-label="Annual CAD effective {final['date']}">{links}</ul>"""
         detail = f"""<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · Pay Grid</title><meta name="description" content="{{{{DESCRIPTION}}}}"><link rel="stylesheet" href="../style.css">{extra_css}{{{{VISIT_COUNTER}}}}</head>
-<body data-tool-id="{{{{TOOL_ID}}}}"><header><div><a class="wordmark" href="../">{{{{TITLE}}}}</a></div><a href="https://coolcode.ca/">CoolCode</a></header><main>
+<body data-tool-id="{{{{TOOL_ID}}}}" data-no-coolcode-discovery><header><div><a class="wordmark" href="../">{{{{TITLE}}}}</a></div><a href="https://coolcode.ca/">CoolCode</a></header><main>
 {intro}
 <h2>{grade} salary schedule</h2>
 <a class="primary" href="../?level={grade}&amp;step=1&amp;from={defaults['from']}&amp;to={defaults['to']}">Compare two dates for {grade}</a>
