@@ -52,6 +52,10 @@ button.link:hover{text-decoration:underline}
 .reference,#sources,.guide-panel,#pay-form,#comparison{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(1.1rem,2vw,1.75rem);box-shadow:0 3px 10px #19463b05}
 .reference,#sources,.guide-panel{margin-block:1.15rem}
 .reference .eyebrow{margin-bottom:.4rem}
+.pay-context{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.65rem;margin:1.15rem 0}
+.pay-context a{border:1px solid var(--line);border-radius:12px;padding:.95rem 1.1rem;background:var(--paper);text-decoration:none}
+.pay-context a:hover,.pay-context a:focus-visible{background:var(--tint)}
+.pay-context .eyebrow{display:block;color:var(--muted);margin-bottom:.25rem}
 .reference nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.1rem 1.5rem;align-items:start}
 .level-set{justify-content:flex-start;gap:.4rem;border-top:1px solid var(--line);padding-top:.8rem}
 .level-set strong{width:100%;margin-bottom:.13rem}

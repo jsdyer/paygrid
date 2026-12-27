@@ -51,6 +51,33 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(f'https://coolcode.ca/report/?tool={slug}' in page, enabled)
                 self.assertNotIn("{{", page)
 
+    def test_hiring_and_wage_links_are_static_and_level_specific(self):
+        build(self.root)
+        dist = self.root / 'dist'
+        def links(route):
+            page = (dist / route / 'index.html').read_text()
+            section, = re.findall(r'<nav class="pay-context"[^>]*>(.*?)</nav>', page)
+            self.assertNotIn('nofollow', section)
+            hiring, wages = re.findall(r'href="https://coolcode.ca/([^"]+)"', section)
+            return hiring, wages
+
+        self.assertEqual(links(''), ('federalcompetitions/classifications/', 'wagewindow/#raise-form'))
+        self.assertEqual(links('ranges'), links(''))
+        self.assertEqual(links('ec-05')[0], 'federalcompetitions/classifications/ec-05/')
+        self.assertEqual(links('en-eng-04')[0], 'federalcompetitions/classifications/eneng-04/')
+        self.assertEqual(links('nu-hos-04'), ('federalcompetitions/#lookup',
+                                             'wagewindow/nurse-wages-halifax-lower-mainland.html'))
+        self.assertEqual(links('it-02')[1], 'wagewindow/occupations/software-developers-21232/')
+        data = json.loads((dist / 'data/rates.json').read_text())
+        for group in [data, *data['also']]:
+            for code in group['levels']:
+                route = code.lower()
+                with self.subTest(code=code):
+                    links(route)
+                    page = (dist / route / 'index.html').read_text()
+                    first = re.search(r'<div class="level-set">(.*?)</div>', page)[1]
+                    self.assertEqual(re.findall(r'<a [^>]+>([^<]+)</a>', first), list(group['levels']))
+
     def test_common_pages_are_opt_in_and_preserve_root_search_title_and_stats(self):
         self.edit(id="example", url="/example/", source="https://github.com/jsdyer/example")
         build(self.root)

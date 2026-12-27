@@ -130,6 +130,12 @@ def smoke():
                     page.set_viewport_size({'width':width, 'height':880})
                     page.goto(root+'ec-05/')
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    hiring = page.locator('.pay-context a').first
+                    assert hiring.is_visible() and 'EC-05' in hiring.inner_text()
+                    assert hiring.get_attribute('href') == 'https://coolcode.ca/federalcompetitions/classifications/ec-05/'
+                    page.locator('.level-set').first.get_by_role('link', name='EC-06').click()
+                    assert page.locator('h1').inner_text() == 'EC-06 annual pay rates'
+                    page.goto(root+'ec-05/')
                     headers = page.locator('.ec-steps thead th:nth-child(-n+3)')
                     tops = headers.evaluate_all('(items) => items.map(h => h.getBoundingClientRect().top)')
                     assert len(tops) == 3 and max(tops) - min(tops) < 1, tops

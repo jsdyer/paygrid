@@ -16,6 +16,38 @@ SCOPE = ('Coverage varies by agreement. We include reviewed levels with fixed st
          'Check the agreement for transfers to the separate nurse practitioner grid and for allowances.')
 
 
+# Federal Competitions publishes individual guides only for levels with enough
+# reported applications. Keep these reviewed routes independent of salary coverage.
+COMPETITION_GUIDES = frozenset("""
+    AS-01 AS-02 AS-03 AS-04 AS-05 AS-06 AS-07 BI-02 BI-03 CR-04 CR-05 CX-02
+    EC-02 EC-03 EC-04 EC-05 EC-06 EC-07 EN-ENG-03 EN-ENG-04 EN-ENG-05
+    FB-03 FB-04 FB-05 IS-03 IS-04 IS-05 IS-06 IT-02 IT-03 IT-04
+    PC-02 PC-03 PC-04 PM-01 PM-02 PM-03 PM-04 PM-05 PM-06
+""".split())
+
+
+def pay_context(grade=''):
+    hiring = ('federalcompetitions/classifications/', 'Compare federal job applications by level')
+    if grade in COMPETITION_GUIDES:
+        slug = grade.lower().replace('en-eng-', 'eneng-')
+        hiring = (f'federalcompetitions/classifications/{slug}/', f'See application counts for {grade} jobs')
+    elif grade:
+        hiring = ('federalcompetitions/#lookup', 'Search federal job postings by title or level')
+
+    wages = ('wagewindow/#raise-form', 'Check a raise against inflation in your province')
+    if grade.startswith('NU-HOS-'):
+        wages = ('wagewindow/nurse-wages-halifax-lower-mainland.html',
+                 'Compare nurse wages in Halifax and the Lower Mainland')
+    elif grade.startswith('IT-'):
+        wages = ('wagewindow/occupations/software-developers-21232/',
+                 'Compare software developer wages by province')
+
+    links = ''.join(f'<a href="https://coolcode.ca/{h(path)}"><span class="eyebrow">{name}</span>'
+                    f'{h(label)}</a>' for name, (path, label) in [
+                        ('Federal Competitions', hiring), ('Wage Window', wages)])
+    return f'<nav class="pay-context" aria-label="Hiring and wages">{links}</nav>'
+
+
 def job_filter(prefix):
     return ('<div hidden><label for="lookup">Find a job or code</label>'
             '<input id="lookup" type="search" placeholder="Try customs, nurse, software or FB3">'
@@ -34,9 +66,10 @@ def display_page(stage, tool, template, render_page):
     start, end = [next(r for r in reversed(table) if r['date'] <= defaults[k]) for k in ('from','to')]
     delta = end['amounts'][step-1]-start['amounts'][step-1]
     sign = '+' if delta > 0 else '−' if delta < 0 else ''
-    def nav(prefix):
+    def nav(prefix, current=None):
+        ordered = sorted(groups, key=lambda g: current not in g['levels'])
         return ''.join('<div class="level-set"><strong>'+h(g['family'])+'</strong>'+''.join(
-            f'<a href="{prefix}{k.lower()}/">{k}</a>' for k in g['levels'])+'</div>' for g in groups)
+            f'<a href="{prefix}{k.lower()}/">{k}</a>' for k in g['levels'])+'</div>' for g in ordered)
     def opt(value, label, selected):
         return f'<option value="{value}"'+(' selected' if selected else '')+'>'+h(str(label))+'</option>'
     def lines(when, row):
@@ -59,7 +92,7 @@ def display_page(stage, tool, template, render_page):
     values = {'scope':SCOPE, 'levels-count':str(sum(len(g['levels']) for g in groups)), 'filter':job_filter('./'), 'level-options':''.join(opt(k,k,k==level) for k in record['levels']),
               'step-options':''.join(opt(i,i,i==step) for i in range(1,len(table[0]['amounts'])+1)),
               'bounds':table[0]['date']+' to '+record['expiry'],'result':markup,
-              'checked':checked+' (UTC)','guides':nav('./'),
+              'checked':checked+' (UTC)','guides':nav('./'),'pay-context':pay_context(),
               'rate-data':'<script type="application/json" id="rate-data">'+json.dumps(record,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'}
     values['groups']=''.join(opt(g['default']['level'],g['family'],g is record) for g in groups)
     values['sources']=''.join(f"""<p>{h(g['family'])} · agreement expires {g['expiry']} · <a href="{h(g['sources']['en']['url'])}">English</a> · <a lang="fr" href="{h(g['sources']['fr']['url'])}">Français</a></p>""" for g in groups)
@@ -73,6 +106,7 @@ def display_page(stage, tool, template, render_page):
     range_dir = stage/'ranges'
     range_dir.mkdir()
     range_template = (stage/'ranges.html').read_text()
+    range_template = range_template.replace('<!-- pay-context -->', values['pay-context'])
     (stage/'ranges.html').unlink()
     latest = ''.join(f'<li><a href="../{k.lower()}/">{k}</a> · {money(rows[-1]["amounts"][0])} to {money(rows[-1]["amounts"][-1])} effective {rows[-1]["date"]}</li>' for g in groups for k,rows in g['levels'].items())
     range_template = range_template.replace('<!-- scope -->',SCOPE).replace('<!-- latest -->',latest).replace('<!-- sources -->',values['sources']).replace('<!-- rate-data -->',values['rate-data']).replace('<!-- checked -->',checked)
@@ -124,7 +158,8 @@ def write_levels(stage,tool,render_page,record,nav,urls):
 <a class="primary" href="../?level={grade}&amp;step=1&amp;from={defaults['from']}&amp;to={defaults['to']}">Compare two dates for {grade}</a>
 <p>Read down one step column. When two rows share a date, the last applicable row gives the adjusted rate.</p>
 <div class="scroll" tabindex="0" aria-label="Scrollable {grade} annual rates table"><table class="guide-table"><thead><tr><th scope="col">Effective date · code</th><th scope="col">Adjustment</th>{head}</tr></thead><tbody>{body}</tbody></table></div></section>
-<section class="reference"><h2>Other salary levels</h2><a href="{compare_url}">Compare {grade} with another level</a>{job_filter('../')}<nav>{nav('../')}</nav></section><section id="sources"><h2>Source and dates</h2><p>English and French annual tables checked {checked} (UTC). These are annual salary rates for this classification and agreement. An individual’s actual pay depends on their employer, level and step.</p>
+{pay_context(grade)}
+<section class="reference"><h2>Other salary levels</h2><a href="{compare_url}">Compare {grade} with another level</a>{job_filter('../')}<nav aria-label="Salary levels">{nav('../', grade)}</nav></section><section id="sources"><h2>Source and dates</h2><p>English and French annual tables checked {checked} (UTC). These are annual salary rates for this classification and agreement. An individual’s actual pay depends on their employer, level and step.</p>
 <p><a href="{h(record['sources']['en']['url'])}">Treasury Board pay table (English)</a> · <a lang="fr" href="{h(record['sources']['fr']['url'])}">Taux de rémunération (français)</a></p></section></main><footer><a href="{{{{SOURCE_URL}}}}">Source code</a>{{{{ISSUE_LINK}}}}</footer></body></html>"""
         folder=stage/grade.lower()
         folder.mkdir()
