@@ -7,7 +7,7 @@ import os
 import shutil
 import tempfile
 import threading
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
@@ -59,7 +59,9 @@ def smoke():
                 assert page.locator('th',has_text='Step 9').count()==1
                 assert '174,076' in page.locator('tbody tr').last.inner_text()
                 page.get_by_role('link',name='Compare two dates for IT-05').click()
-                assert page.locator('#level').input_value()=='IT-05'
+                # A click can finish while the HTML still shows the default salary.
+                # Wait for the app to apply the linked selection before checking its rates.
+                expect(page.locator('#level')).to_have_value('IT-05')
                 out=ROOT/'browser-checks';out.mkdir(exist_ok=True)
                 page.screenshot(path=str(out/'desktop.png'),full_page=True)
                 page.set_viewport_size({'width':390,'height':844})
@@ -75,7 +77,7 @@ def smoke():
                 assert steps.count()==len(last['amounts'])
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 steps.last.click()
-                assert page.locator('#level').input_value()=='IT-04'
+                expect(page.locator('#level')).to_have_value('IT-04')
                 assert page.locator('#step').input_value()==str(len(last['amounts']))
                 assert page.locator('#to-amount').inner_text()==f"${last['amounts'][-1]:,}"
                 page.locator('#group').select_option('EC-05')
@@ -113,7 +115,7 @@ def smoke():
                 page.screenshot(path=str(out/'ranges.png'))
                 page.goto(root+'pm-04/')
                 page.locator('.step-list a').last.click()
-                assert page.locator('#to-amount').inner_text()=='$87,108'
+                expect(page.locator('#to-amount')).to_have_text('$87,108')
                 page.goto(root+'#browse')
                 page.locator('#lookup').fill('NU-CHN-04')
                 assert page.locator('#found').inner_text()=='1 matching level.'
@@ -144,14 +146,14 @@ def smoke():
                     page.locator('.ec-sheet summary').click()
                     assert '26.088' in page.locator('.ec-sheet details').inner_text()
                     page.locator('.ec-steps a').last.click()
-                    assert page.locator('#level').input_value() == 'EC-05'
+                    expect(page.locator('#level')).to_have_value('EC-05')
                     assert page.locator('#step').input_value() == '5'
                     assert page.locator('#to-amount').inner_text() == '$115,404'
                     for i, group, other, gap in [(0, 'EC-04', 'EC-05', '$3,214 higher'),
                                                  (1, 'EC-05', 'EC-06', '$2,126 lower')]:
                         page.goto(root+'ec-05/')
                         page.locator('.ec-pairs a').nth(i).click()
-                        assert page.locator('#day').input_value() == '2025-06-22'
+                        expect(page.locator('#day')).to_have_value('2025-06-22')
                         assert page.locator('#a').input_value() == group
                         assert page.locator('#b').input_value() == other
                         assert page.locator('#sa').input_value() == '5'
